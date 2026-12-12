@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার | সেনবাগ, নোয়াখালী</title>
+    <meta name="description" content="সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার - কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী। বিশেষজ্ঞ ডাক্তার তালিকা, সিরিয়াল বুকিং, ল্যাব টেস্ট ও অনলাইন রিপোর্ট।">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Hind Siliguri -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Hind Siliguri"', 'sans-serif'],
+                        bengali: ['"Hind Siliguri"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(6, 78, 59, 0.08)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+            overflow-x: hidden;
+        }
+        .font-bengali {
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-area, #printable-area * {
+                visibility: visible;
+            }
+            #printable-area {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white;
+                padding: 24px;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-600 selection:text-white">
+
+    <!-- 1. TOP EMERGENCY & LOCATION BAR -->
+    <div class="bg-emerald-950 text-emerald-50 text-xs sm:text-sm py-2 px-4 border-b border-emerald-900">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-4">
+                <a href="tel:+8801716618261" class="flex items-center gap-1.5 font-semibold text-amber-300 hover:text-amber-200 transition-colors">
+                    <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+                    <span>সিরিয়াল ও জরুরি হটলাইন: ০১৭১৬-৬১৮২৬১</span>
+                </a>
+                <span class="hidden md:flex items-center gap-1.5 text-emerald-200/90 font-bengali">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i>
+                    কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী
+                </span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="hidden sm:inline text-emerald-200/90 font-bengali">প্রতিদিন সকাল ৮:০০টা – রাত ১১:০০টা</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. STICKY MAIN NAVIGATION BAR ("সিরিয়াল নিন" FIRST, NO HAMBURGER MENU) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 py-3">
+                <!-- Brand Identity -->
+                <a href="#home" onclick="closeDoctorProfileView()" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-700 to-teal-700 flex items-center justify-center text-white shadow-md shadow-emerald-700/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="block text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-tight font-bengali">সুরক্ষা ডায়াগনস্টিক</span>
+                        <span class="block text-[11px] sm:text-xs font-semibold text-emerald-700 tracking-wide font-bengali">এন্ড ডায়াবেটিস সেন্টার • সেনবাগ</span>
+                    </div>
+                </a>
+
+                <!-- Ordered Navigation Buttons: "সিরিয়াল নিন" First, followed by all links cleanly (No Hamburger Menu) -->
+                <nav aria-label="Main Navigation" class="flex flex-wrap items-center gap-1.5 sm:gap-2.5 text-xs sm:text-sm font-bold text-slate-700 font-bengali">
+                    <a href="#doctors" onclick="closeDoctorProfileView()" class="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-3.5 sm:px-4 py-2 rounded-xl shadow-sm hover:shadow transition-all">
+                        <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                        <span>সিরিয়াল নিন</span>
+                    </a>
+                    <a href="#doctors" onclick="closeDoctorProfileView()" class="px-2.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors">বিশেষজ্ঞ ডাক্তার</a>
+                    <a href="#tests" onclick="closeDoctorProfileView()" class="px-2.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors">পরীক্ষা ও মূল্য</a>
+                    <a href="#diabetes-care" onclick="closeDoctorProfileView()" class="px-2.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors">ডায়াবেটিস কেয়ার</a>
+                    <button type="button" onclick="openReportModal()" class="px-2.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors cursor-pointer">অনলাইন রিপোর্ট</button>
+                    <a href="#contact" onclick="closeDoctorProfileView()" class="px-2.5 py-2 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors">যোগাযোগ</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         DEDICATED SINGLE DOCTOR PROFILE PAGE VIEW (#doctor/<slug>)
+    ====================================================================== -->
+    <main id="doctor-profile-page" class="hidden min-h-screen bg-slate-50 pb-20">
+        <!-- Profile Top Breadcrumb Bar -->
+        <div class="bg-emerald-950 text-white py-4 px-4 border-b border-emerald-900">
+            <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                <button type="button" onclick="closeDoctorProfileView()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold font-bengali transition-all cursor-pointer">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>সব বিশেষজ্ঞ ডাক্তারের তালিকায় ফিরে যান</span>
+                </button>
+                <div class="text-xs sm:text-sm text-emerald-200 font-bengali flex items-center gap-2">
+                    <span>সুরক্ষা ডায়াগনস্টিক</span>
+                    <span>/</span>
+                    <span>বিশেষজ্ঞ ডাক্তার</span>
+                    <span>/</span>
+                    <span id="profile-breadcrumb-name" class="text-amber-300 font-bold">ডাক্তারের প্রোফাইল</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dynamic Profile Content Container -->
+        <div id="doctor-profile-content" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+            <!-- Populated dynamically via JS -->
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         MAIN LANDING PAGE VIEW
+    ====================================================================== -->
+    <div id="main-landing-content">
+
+        <!-- 3. HERO SECTION -->
+        <section id="home" class="relative overflow-hidden bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/70 pt-10 pb-16 lg:pt-16 lg:pb-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    
+                    <!-- Left Content -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+                            Advanced Diagnostics &amp; Specialized <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-700 to-teal-600">Diabetes Care</span> in Senbag
+                        </h1>
+
+                        <div class="space-y-3">
+                            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                                Experience international-standard computerized pathology, 4D ultrasonography, digital X-ray, and dedicated diabetes management right at the heart of Senbag.
+                            </p>
+                            <p class="font-bengali text-slate-800 text-base sm:text-lg font-semibold">
+                                আধুনিক অটোমেটেড ল্যাব, অভিজ্ঞ বিশেষজ্ঞ ডাক্তার এবং সাশ্রয়ী মূল্যে বিশ্বস্ত স্বাস্থ্যসেবা
+                            </p>
+                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-100 border-2 border-emerald-300 text-emerald-950 text-xs sm:text-base font-extrabold shadow-xs">
+                                <i data-lucide="shield-check" class="w-5 h-5 text-emerald-700 shrink-0"></i>
+                                <span>Trusted Healthcare in Senbag, Noakhali • নির্ভুল রোগ নির্ণয়ে প্রতিশ্রুতিবদ্ধ</span>
+                            </div>
+                        </div>
+
+                        <!-- Primary Hero CTAs -->
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="#doctors" class="inline-flex items-center gap-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-700/20 transition-all">
+                                <i data-lucide="stethoscope" class="w-5 h-5"></i>
+                                <span>Find a Doctor &amp; Book Serial</span>
+                            </a>
+                            <button type="button" onclick="openDiabetologistModal()" class="inline-flex items-center gap-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl shadow-md transition-all cursor-pointer">
+                                <i data-lucide="activity" class="w-5 h-5"></i>
+                                <span>Consult Diabetologist</span>
+                            </button>
+                            <button type="button" onclick="openTestsSection()" class="inline-flex items-center gap-2.5 bg-white hover:bg-emerald-50 text-emerald-900 border-2 border-emerald-700 font-bold px-5 py-3.5 rounded-xl shadow-sm transition-all cursor-pointer">
+                                <i data-lucide="flask-conical" class="w-5 h-5 text-emerald-700"></i>
+                                <span>পরীক্ষা ও মূল্য দেখুন</span>
+                            </button>
+                        </div>
+
+                        <!-- Quick Stats Strip -->
+                        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200/80 max-w-xl font-bengali">
+                            <div>
+                                <div class="text-xl sm:text-2xl font-extrabold text-emerald-800">৯+ জন</div>
+                                <div class="text-xs sm:text-sm text-slate-600 font-medium">বিশেষজ্ঞ কনসালটেন্ট</div>
+                            </div>
+                            <div>
+                                <div class="text-xl sm:text-2xl font-extrabold text-emerald-800">১০০%</div>
+                                <div class="text-xs sm:text-sm text-slate-600 font-medium">অটোমেটেড ল্যাব ও এক্স-রে</div>
+                            </div>
+                            <div>
+                                <div class="text-xl sm:text-2xl font-extrabold text-emerald-800">২য় তলা</div>
+                                <div class="text-xs sm:text-sm text-slate-600 font-medium">কাতার সেন্টার, সেনবাগ</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Interactive Quick-Action Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-100 space-y-6">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 font-bengali">দ্রুত সেবা পোর্টাল</span>
+                                    <h2 class="text-xl font-extrabold text-slate-900 mt-0.5 font-bengali">রোগী সেবা ও সিরিয়াল</h2>
+                                </div>
+                                <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                                    <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3 font-bengali">
+                                <a href="#doctors" class="w-full flex items-center justify-between p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/70 hover:border-emerald-300 transition-all group">
+                                    <div class="flex items-center gap-3.5">
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0">
+                                            <i data-lucide="user-check" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-slate-900 group-hover:text-emerald-800">বিশেষজ্ঞ ডাক্তার ও সিরিয়াল</div>
+                                            <div class="text-xs text-slate-500">রোগ অনুযায়ী ডাক্তার খুঁজুন ও প্রোফাইল দেখুন</div>
+                                        </div>
+                                    </div>
+                                    <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 group-hover:text-emerald-700"></i>
+                                </a>
+
+                                <button type="button" onclick="openReportModal()" class="w-full flex items-center justify-between p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/70 hover:border-emerald-300 transition-all group text-left cursor-pointer">
+                                    <div class="flex items-center gap-3.5">
+                                        <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0">
+                                            <i data-lucide="file-text" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-slate-900 group-hover:text-emerald-800">অনলাইন ল্যাব রিপোর্ট ডাউনলোড</div>
+                                            <div class="text-xs text-slate-500">ইনভয়েস নম্বর দিয়ে রিপোর্ট দেখুন</div>
+                                        </div>
+                                    </div>
+                                    <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 group-hover:text-emerald-700"></i>
+                                </button>
+
+                                <button type="button" onclick="openTestsSection()" class="w-full flex items-center justify-between p-4 rounded-2xl bg-slate-50 hover:bg-emerald-50 border border-slate-200/70 hover:border-emerald-300 transition-all group text-left cursor-pointer">
+                                    <div class="flex items-center gap-3.5">
+                                        <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center shrink-0">
+                                            <i data-lucide="calculator" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-bold text-slate-900 group-hover:text-emerald-800">পরীক্ষার তালিকা ও খরচ হিসাব</div>
+                                            <div class="text-xs text-slate-500">পরীক্ষা ও মূল্য সেকশন খুলে দেখুন</div>
+                                        </div>
+                                    </div>
+                                    <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 group-hover:text-emerald-700"></i>
+                                </button>
+                            </div>
+
+                            <div class="bg-emerald-900 text-white rounded-2xl p-4 flex items-center justify-between">
+                                <div class="text-xs sm:text-sm font-bengali">
+                                    <span class="text-emerald-300 block font-semibold">চেম্বার ও ল্যাব খোলা থাকে</span>
+                                    <span class="font-bold">প্রতিদিন সকাল ৮:০০ – রাত ১১:০০</span>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                    Open
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SPECIALIST DOCTORS DIRECTORY SECTION -->
+        <section id="doctors" class="py-16 lg:py-24 bg-gradient-to-b from-emerald-950 via-teal-950 to-slate-900 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Title -->
+                <div class="text-center max-w-3xl mx-auto space-y-3 mb-10">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-800/80 border border-emerald-700 text-emerald-200 text-xs font-bold tracking-wide font-bengali">
+                        বিশেষজ্ঞ ডাক্তার তালিকা • Specialist Doctors
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-bengali">
+                        আমাদের বিশেষজ্ঞ চিকিৎসকগণ
+                    </h2>
+                    <p class="text-emerald-100/90 font-bengali text-sm sm:text-base leading-relaxed">
+                        যেকোনো ডাক্তারের কার্ডে ক্লিক করলে তাঁর সম্পূর্ণ প্রোফাইল, বিএমডিসি নম্বর, চেম্বারের সময়সূচি এবং কোন কোন রোগ ও সমস্যার চিকিৎসা দেওয়া হয় তার বিস্তারিত দেখতে পারবেন।
+                    </p>
+                </div>
+
+                <!-- Search & Department Filter -->
+                <div class="max-w-3xl mx-auto mb-10 space-y-4">
+                    <div class="relative">
+                        <i data-lucide="search" class="w-5 h-5 text-emerald-300 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="doctor-search" oninput="filterDoctors()" placeholder="ডাক্তারের নাম, পদবি বা রোগের নাম লিখুন (যেমন: হাড় ব্যথা, ডায়াবেটিস, গাইনি, শিশু, নাক-কান-গলা)..." class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-emerald-900/60 border border-emerald-700/80 text-white placeholder-emerald-300/70 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 font-bengali">
+                    </div>
+
+                    <div id="dept-filters" class="flex flex-wrap items-center justify-center gap-2 font-bengali">
+                        <button type="button" onclick="setDeptFilter('All')" class="dept-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 shadow-sm transition-all cursor-pointer" data-dept="All">সব বিভাগ (All)</button>
+                        <button type="button" onclick="setDeptFilter('ডায়াবেটিস ও মেডিসিন')" class="dept-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-900/70 text-emerald-100 border border-emerald-800 hover:bg-emerald-800 transition-all cursor-pointer" data-dept="ডায়াবেটিস ও মেডিসিন">ডায়াবেটিস ও মেডিসিন</button>
+                        <button type="button" onclick="setDeptFilter('গাইনি ও প্রসূতি')" class="dept-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-900/70 text-emerald-100 border border-emerald-800 hover:bg-emerald-800 transition-all cursor-pointer" data-dept="গাইনি ও প্রসূতি">গাইনি ও প্রসূতি</button>
+                        <button type="button" onclick="setDeptFilter('নবজাতক ও শিশু')" class="dept-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-900/70 text-emerald-100 border border-emerald-800 hover:bg-emerald-800 transition-all cursor-pointer" data-dept="নবজাতক ও শিশু">নবজাতক ও শিশু</button>
+                        <button type="button" onclick="setDeptFilter('অর্থোপেডিক ও ট্রমা')" class="dept-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-900/70 text-emerald-100 border border-emerald-800 hover:bg-emerald-800 transition-all cursor-pointer" data-dept="অর্থোপেডিক ও ট্রমা">অর্থোপেডিক (হাড়-জোড়া)</button>
+                        <button type="button" onclick="setDeptFilter('নাক, কান ও গলা (ENT)')" class="dept-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-900/70 text-emerald-100 border border-emerald-800 hover:bg-emerald-800 transition-all cursor-pointer" data-dept="নাক, কান ও গলা (ENT)">নাক, কান ও গলা</button>
+                        <button type="button" onclick="setDeptFilter('হৃদরোগ ও মেডিসিন')" class="dept-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-900/70 text-emerald-100 border border-emerald-800 hover:bg-emerald-800 transition-all cursor-pointer" data-dept="হৃদরোগ ও মেডিসিন">হৃদরোগ ও মেডিসিন</button>
+                    </div>
+                </div>
+
+                <!-- Doctor Cards Grid -->
+                <div id="doctors-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Rendered dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. DIAGNOSTIC TESTS & COST ESTIMATOR (HIDDEN ON HOMEPAGE UNTIL "পরীক্ষা ও মূল্য" IS CLICKED) -->
+        <section id="tests" class="hidden py-16 lg:py-24 bg-slate-50 border-t border-slate-200/70">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 font-bengali">ডিজিটাল ল্যাবরেটরি ও ডায়াগনস্টিক</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 font-bengali">পরীক্ষার তালিকা ও খরচ হিসাব</h2>
+                        <p class="text-slate-600 mt-2 max-w-2xl text-sm sm:text-base font-bengali">
+                            প্রয়োজনীয় পরীক্ষাগুলো সিলেক্ট করে আনুমানিক খরচ দেখুন এবং অনলাইন বুকিংয়ে ১০% বিশেষ ছাড় উপভোগ করুন।
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="relative w-full sm:w-72 font-bengali">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="test-search" oninput="filterTests()" placeholder="পরীক্ষার নাম লিখুন (যেমন: CBC, HbA1c, X-Ray)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        </div>
+                        <button type="button" onclick="hideTestsSection()" class="px-3.5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold font-bengali cursor-pointer">
+                            লুকান &times;
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left: Test Catalog -->
+                    <div class="lg:col-span-8 space-y-5">
+                        <div id="test-categories" class="flex flex-wrap gap-2 font-bengali">
+                            <button type="button" onclick="setTestCategory('All')" class="test-cat-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 text-white cursor-pointer" data-cat="All">সব পরীক্ষা</button>
+                            <button type="button" onclick="setTestCategory('Diabetes')" class="test-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer" data-cat="Diabetes">ডায়াবেটিস প্রোফাইল</button>
+                            <button type="button" onclick="setTestCategory('Pathology')" class="test-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer" data-cat="Pathology">প্যাথলজি ও হরমোন</button>
+                            <button type="button" onclick="setTestCategory('Imaging')" class="test-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer" data-cat="Imaging">ডিজিটাল এক্স-রে ও আল্ট্রাসনোগ্রাম</button>
+                            <button type="button" onclick="setTestCategory('Cardiac')" class="test-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer" data-cat="Cardiac">ইসিজি ও ইকোকার্ডিওগ্রাফি</button>
+                        </div>
+
+                        <div id="tests-list" class="grid sm:grid-cols-2 gap-4">
+                            <!-- Rendered dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Interactive Cost Estimator Bag -->
+                    <div class="lg:col-span-4 lg:sticky lg:top-24">
+                        <div class="bg-white rounded-3xl border border-slate-200 shadow-soft p-6 space-y-5 font-bengali">
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                                        <i data-lucide="receipt" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-slate-900">টেস্ট খরচ হিসাবকারী</h3>
+                                        <p class="text-xs text-slate-500">অনলাইন বুকিংয়ে ১০% ছাড়</p>
+                                    </div>
+                                </div>
+                                <span id="selected-test-count" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">০ টি</span>
+                            </div>
+
+                            <div id="selected-tests-container" class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+                                <div class="text-center py-8 text-slate-400 text-sm">
+                                    বাম পাশ থেকে পরীক্ষা যোগ করলে এখানে মোট হিসাব দেখাবে।
+                                </div>
+                            </div>
+
+                            <div id="estimator-summary" class="hidden border-t border-slate-100 pt-4 space-y-2 text-sm">
+                                <div class="flex justify-between text-slate-600">
+                                    <span>মোট ফি</span>
+                                    <span id="subtotal-amount" class="font-semibold">৳ 0</span>
+                                </div>
+                                <div class="flex justify-between text-emerald-700 font-medium">
+                                    <span>অনলাইন ছাড় (১০%)</span>
+                                    <span id="discount-amount">- ৳ 0</span>
+                                </div>
+                                <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-dashed border-slate-200">
+                                    <span>সর্বমোট পরিশোধযোগ্য</span>
+                                    <span id="total-amount" class="text-emerald-800">৳ 0</span>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="openHomeCollectionModal(true)" class="w-full py-3.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                                <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                                <span>ল্যাব টেস্ট বুকিং অনুরোধ পাঠান</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. DIABETES CARE UNIT -->
+        <section id="diabetes-care" class="py-16 lg:py-24 bg-emerald-950 text-white relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-5 space-y-5">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-900 border border-emerald-700 text-amber-300 text-xs font-bold font-bengali">
+                            বিশেষায়িত ডায়াবেটিস কেয়ার ইউনিট
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight font-bengali">
+                            সেনবাগে পূর্ণাঙ্গ <span class="text-amber-400">ডায়াবেটিস চিকিৎসা</span> ও নিয়মিত ফলোআপ
+                        </h2>
+                        <p class="text-emerald-100/85 text-sm sm:text-base leading-relaxed font-bengali">
+                            ডায়াবেটিস নিয়ন্ত্রণে রাখতে নিয়মিত পরীক্ষা ও বিশেষজ্ঞ পরামর্শ অপরিহার্য। ডাঃ দেবাংশু ভৌমিক মিথুন (সিসিডি, বারডেম) ও অভিজ্ঞ টিমের তত্ত্বাবধানে পাচ্ছেন পূর্ণাঙ্গ ডায়াবেটিস কেয়ার।
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3">
+                            <button type="button" onclick="openDiabetologistModal()" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition-all cursor-pointer">
+                                <span>Consult Diabetologist</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 font-bengali">
+                        <div class="bg-emerald-900/60 border border-emerald-800/80 rounded-2xl p-6 space-y-3">
+                            <div class="w-11 h-11 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center">
+                                <i data-lucide="droplet" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">HbA1c ও গ্লুকোজ প্রোফাইল</h3>
+                            <p class="text-sm text-emerald-100/80 leading-relaxed">
+                                গত ৩ মাসের গড় রক্তের শর্করা নির্ণয়ে আধুনিক অটোমেটেড অ্যানালাইজারে নির্ভুল HbA1c ও OGTT পরীক্ষা।
+                            </p>
+                        </div>
+
+                        <div class="bg-emerald-900/60 border border-emerald-800/80 rounded-2xl p-6 space-y-3">
+                            <div class="w-11 h-11 rounded-xl bg-teal-400/15 text-teal-300 flex items-center justify-center">
+                                <i data-lucide="apple" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">ডায়েট ও ইনসুলিন গাইডলাইন</h3>
+                            <p class="text-sm text-emerald-100/80 leading-relaxed">
+                                রোগীর বয়স ও শারীরিক অবস্থা অনুযায়ী সঠিক খাদ্যতালিকা, ব্যায়াম এবং ইনসুলিন ব্যবহারের পরামর্শ।
+                            </p>
+                        </div>
+
+                        <div class="bg-emerald-900/60 border border-emerald-800/80 rounded-2xl p-6 space-y-3">
+                            <div class="w-11 h-11 rounded-xl bg-rose-400/15 text-rose-300 flex items-center justify-center">
+                                <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">কিডনি ও হার্ট স্ক্রিনিং</h3>
+                            <p class="text-sm text-emerald-100/80 leading-relaxed">
+                                ডায়াবেটিসজনিত জটিলতা এড়াতে নিয়মিত Serum Creatinine, Lipid Profile ও ECG পরীক্ষা।
+                            </p>
+                        </div>
+
+                        <div class="bg-emerald-900/60 border border-emerald-800/80 rounded-2xl p-6 space-y-3">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-400/15 text-emerald-300 flex items-center justify-center">
+                                <i data-lucide="baby" class="w-6 h-6"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-white">গর্ভকালীন ডায়াবেটিস (GDM)</h3>
+                            <p class="text-sm text-emerald-100/80 leading-relaxed">
+                                গর্ভবতী মায়েদের ডায়াবেটিস শনাক্তকরণ ও গাইনি বিশেষজ্ঞের সমন্বয়ে নিরাপদ মাতৃত্ব সেবা।
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. HEALTH CHECKUP PACKAGES -->
+        <section id="packages" class="py-16 lg:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 font-bengali">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">সাশ্রয়ী হেলথ প্যাকেজ</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mt-1">স্বাস্থ্য পরীক্ষা প্যাকেজ সমূহ</h2>
+                    <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                        আপনার ও আপনার পরিবারের সুস্বাস্থ্য নিশ্চিত করতে বিশেষ ছাড়ে হেলথ চেকআপ প্যাকেজ।
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Package 1 -->
+                    <div class="rounded-3xl border border-slate-200 bg-slate-50/70 p-7 flex flex-col justify-between hover:shadow-soft transition-all">
+                        <div class="space-y-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">বেসিক চেকআপ</span>
+                            <h3 class="text-xl font-extrabold text-slate-900">প্রাথমিক ডায়াবেটিস স্ক্রিনিং</h3>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-3xl font-extrabold text-emerald-800">৳ ১,১৫০</span>
+                                <span class="text-sm text-slate-400 line-through">৳ ১,৬০০</span>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700 pt-2">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Fasting &amp; 2hr ABF Blood Glucose</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> HbA1c (৩ মাসের গড় সুগার)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Urine R/M/E</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Serum Creatinine (কিডনি)</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="bookPackage('প্রাথমিক ডায়াবেটিস স্ক্রিনিং (৳ ১,১৫০)')" class="mt-8 w-full py-3 px-4 rounded-xl bg-white hover:bg-emerald-700 text-emerald-800 hover:text-white border-2 border-emerald-700 font-bold text-sm transition-all cursor-pointer">
+                            প্যাকেজ বুক করুন
+                        </button>
+                    </div>
+
+                    <!-- Package 2 -->
+                    <div class="rounded-3xl border-2 border-emerald-700 bg-white p-7 flex flex-col justify-between shadow-soft relative">
+                        <span class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold shadow-sm">সবচেয়ে জনপ্রিয়</span>
+                        <div class="space-y-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">কম্প্রিহেনসিভ</span>
+                            <h3 class="text-xl font-extrabold text-slate-900">পূর্ণাঙ্গ ডায়াবেটিস ও হোল বডি চেকআপ</h3>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-3xl font-extrabold text-emerald-800">৳ ২,৪৫০</span>
+                                <span class="text-sm text-slate-400 line-through">৳ ৩,৫০০</span>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700 pt-2">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> HbA1c + Fasting &amp; PP Glucose</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Fasting Lipid Profile (কোলেস্টেরল)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Serum Creatinine &amp; SGPT (লিভার)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> CBC &amp; Digital 12-Lead ECG</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="bookPackage('পূর্ণাঙ্গ ডায়াবেটিস ও হোল বডি চেকআপ (৳ ২,৪৫০)')" class="mt-8 w-full py-3.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition-all cursor-pointer">
+                            প্যাকেজ বুক করুন
+                        </button>
+                    </div>
+
+                    <!-- Package 3 -->
+                    <div class="rounded-3xl border border-slate-200 bg-slate-50/70 p-7 flex flex-col justify-between hover:shadow-soft transition-all">
+                        <div class="space-y-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">কার্ডিয়াক ও প্রবীণ</span>
+                            <h3 class="text-xl font-extrabold text-slate-900">হার্ট ও কিডনি বিশেষ চেকআপ</h3>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-3xl font-extrabold text-emerald-800">৳ ২,৭৫০</span>
+                                <span class="text-sm text-slate-400 line-through">৳ ৩,৮০০</span>
+                            </div>
+                            <ul class="space-y-2.5 text-sm text-slate-700 pt-2">
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Digital ECG &amp; Chest X-Ray (Digital)</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Lipid Profile &amp; Serum Electrolytes</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Serum Creatinine, Urea &amp; Uric Acid</li>
+                                <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> Thyroid Stimulating Hormone (TSH)</li>
+                            </ul>
+                        </div>
+                        <button type="button" onclick="bookPackage('হার্ট ও কিডনি বিশেষ চেকআপ (৳ ২,৭৫০)')" class="mt-8 w-full py-3 px-4 rounded-xl bg-white hover:bg-emerald-700 text-emerald-800 hover:text-white border-2 border-emerald-700 font-bold text-sm transition-all cursor-pointer">
+                            প্যাকেজ বুক করুন
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. PATIENT FEEDBACK SECTION ("আপনার মতামত শেয়ার করুন") -->
+        <section id="feedback" class="py-16 lg:py-20 bg-gradient-to-b from-slate-50 to-emerald-50/60 border-t border-slate-200/80">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl border border-slate-200/90 shadow-soft p-6 sm:p-10">
+                    <div class="text-center max-w-xl mx-auto mb-8">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold font-bengali">
+                            <i data-lucide="message-square-heart" class="w-3.5 h-3.5 text-emerald-700"></i>
+                            <span>রোগীদের মূল্যবান মতামত</span>
+                        </span>
+                        <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-slate-900 font-bengali">আপনার মতামত শেয়ার করুন</h2>
+                        <p class="mt-2 text-sm sm:text-base text-slate-600 font-bengali">
+                            আমাদের সেবা নিয়ে আপনার অভিজ্ঞতা কেমন ছিল? নিচে লিখে আমাদের জানান।
+                        </p>
+                    </div>
+
+                    <!-- Important Notice Banner -->
+                    <div class="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center gap-2.5 text-center">
+                        <i data-lucide="sparkles" class="w-5 h-5 text-amber-600 shrink-0"></i>
+                        <p class="text-sm sm:text-base font-extrabold text-amber-950 font-bengali">
+                            আপনার মতামত আমাদের জন্য খুবই গুরুত্বপূর্ণ
+                        </p>
+                    </div>
+
+                    <!-- Confirmation Banner (Shown on Submit) -->
+                    <div id="feedback-confirmation-box" class="hidden mb-6 p-5 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-emerald-950 space-y-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="font-extrabold text-base sm:text-lg font-bengali text-emerald-900">
+                                ধন্যবাদ! আপনার মতামত আমাদের জন্য খুবই গুরুত্বপূর্ণ
+                            </h3>
+                        </div>
+                        <p id="feedback-confirmation-summary" class="text-xs sm:text-sm text-emerald-800 font-bengali leading-relaxed pl-10"></p>
+                    </div>
+
+                    <form id="patient-feedback-form" onsubmit="handleFeedbackSubmit(event)" class="space-y-5 font-bengali">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="feedback-name" class="block text-sm font-bold text-slate-800 mb-1.5">আপনার নাম *</label>
+                                <input type="text" id="feedback-name" required placeholder="আপনার পূর্ণ নাম লিখুন" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            </div>
+
+                            <div>
+                                <label for="feedback-service" class="block text-sm font-bold text-slate-800 mb-1.5">গৃহীত সেবা *</label>
+                                <select id="feedback-service" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                    <option value="বিশেষজ্ঞ ডাক্তার পরামর্শ">বিশেষজ্ঞ ডাক্তার পরামর্শ</option>
+                                    <option value="প্যাথলজি ও ল্যাব টেস্ট">প্যাথলজি ও ল্যাব টেস্ট</option>
+                                    <option value="ডায়াবেটিস চেকআপ ও পরামর্শ">ডায়াবেটিস চেকআপ ও পরামর্শ</option>
+                                    <option value="ডিজিটাল এক্স-রে ও আল্ট্রাসনোগ্রাম">ডিজিটাল এক্স-রে ও আল্ট্রাসনোগ্রাম</option>
+                                    <option value="হোম স্যাম্পল কালেকশন">হোম স্যাম্পল কালেকশন</option>
+                                    <option value="অন্যান্য সেবা">অন্যান্য সেবা</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="feedback-comment" class="block text-sm font-bold text-slate-800 mb-1.5">আপনার মন্তব্য *</label>
+                            <textarea id="feedback-comment" rows="4" required placeholder="আমাদের সেবা সম্পর্কে আপনার মূল্যবান অভিজ্ঞতা বা পরামর্শ লিখুন..." class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-base shadow-lg shadow-emerald-700/20 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>মতামত পাঠান</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. LOCATION, HOURS & FOOTER -->
+        <footer id="contact" class="bg-slate-950 text-slate-300 pt-16 pb-10 border-t border-slate-800 font-bengali">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                    <!-- Brand Column -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-600 flex items-center justify-center text-white">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <span class="block text-lg font-extrabold text-white">সুরক্ষা ডায়াগনস্টিক</span>
+                                <span class="block text-xs font-semibold text-emerald-400">এন্ড ডায়াবেটিস সেন্টার</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            সেনবাগ, নোয়াখালীতে আধুনিক কম্পিউটারাইজড প্যাথলজি ল্যাব, ১০০% ডিজিটাল এক্স-রে, আল্ট্রাসনোগ্রাম এবং বিশেষজ্ঞ ডাক্তারদের সমন্বয়ে নির্ভরযোগ্য স্বাস্থ্যসেবা প্রতিষ্ঠান।
+                        </p>
+                        <div class="space-y-2.5 pt-2 text-sm">
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-amber-400 shrink-0 mt-1"></i>
+                                <span class="text-white font-semibold">কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী।</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <i data-lucide="phone" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                                <a href="tel:+8801716618261" class="text-white font-bold hover:text-amber-300">০১৭১৬-৬১৮২৬১ (সিরিয়াল ও জরুরি সেবা)</a>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <i data-lucide="mail" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                                <a href="mailto:surokkha.dc.info@gmail.com" class="hover:text-white">surokkha.dc.info@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="lg:col-span-3 space-y-3">
+                        <h4 class="text-white font-bold text-base">গুরুত্বপূর্ণ লিংক</h4>
+                        <ul class="space-y-2 text-sm">
+                            <li><a href="#doctors" class="hover:text-emerald-400 transition-colors">বিশেষজ্ঞ ডাক্তার তালিকা</a></li>
+                            <li><button type="button" onclick="openTestsSection()" class="hover:text-emerald-400 transition-colors cursor-pointer">পরীক্ষা ও মূল্য</button></li>
+                            <li><a href="#diabetes-care" class="hover:text-emerald-400 transition-colors">ডায়াবেটিস কেয়ার ইউনিট</a></li>
+                            <li><button type="button" onclick="openReportModal()" class="hover:text-emerald-400 transition-colors cursor-pointer">অনলাইন ল্যাব রিপোর্ট</button></li>
+                        </ul>
+                    </div>
+
+                    <!-- Location Map Card -->
+                    <div class="lg:col-span-4 space-y-3">
+                        <h4 class="text-white font-bold text-base">লোকেশন ও সময়সূচি</h4>
+                        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-400">খোলা থাকার সময়:</span>
+                                <span class="text-emerald-400 font-bold">প্রতিদিন সকাল ৮:০০ – রাত ১১:০০</span>
+                            </div>
+                            <div class="rounded-xl overflow-hidden border border-slate-800 h-36 bg-slate-800 relative flex flex-col items-center justify-center text-center p-4">
+                                <i data-lucide="map-pinned" class="w-8 h-8 text-amber-400 mb-1.5"></i>
+                                <p class="text-xs font-bold text-white">কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা</p>
+                                <p class="text-[11px] text-slate-400">সেনবাগ, নোয়াখালী</p>
+                                <a href="https://maps.google.com/?q=Senbag+Rastar+Matha+Senbag+Noakhali" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold">
+                                    <span>Google Maps-এ দেখুন</span>
+                                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                    <p>&copy; ২০২৬ সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার, সেনবাগ, নোয়াখালী। সর্বস্বত্ব সংরক্ষিত।</p>
+                    <p>সিরিয়াল হটলাইন: <strong class="text-slate-300">০১৭১৬-৬১৮২৬১</strong></p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 1: DOCTOR SERIAL BOOKING & PRINTABLE SLIP
+    ====================================================================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-100 overflow-hidden my-8 font-bengali">
+            <div class="bg-emerald-900 text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <span class="text-xs text-emerald-300 font-semibold">অনলাইন সিরিয়াল বুকিং</span>
+                    <h3 class="text-lg font-extrabold">ডাক্তার অ্যাপয়েন্টমেন্ট সিরিয়াল</h3>
+                </div>
+                <button type="button" onclick="closeBookingModal()" class="p-2 rounded-xl hover:bg-white/10 text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="booking-form" onsubmit="submitBooking(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">বিশেষজ্ঞ ডাক্তার নির্বাচন করুন *</label>
+                    <select id="booking-doctor-select" onchange="updateBookingDoctorPreview()" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+
+                <div id="booking-doctor-info" class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200/80 text-xs space-y-1">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">রোগীর নাম *</label>
+                        <input type="text" id="patient-name" required placeholder="পূর্ণ নাম লিখুন" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">মোবাইল নম্বর *</label>
+                        <input type="tel" id="patient-phone" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">বয়স *</label>
+                        <input type="number" id="patient-age" required min="0" max="120" placeholder="যেমন: ৩৫" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">সম্ভাব্য তারিখ *</label>
+                        <input type="date" id="booking-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">মূল সমস্যা / রোগের বিবরণ (ঐচ্ছিক)</label>
+                    <input type="text" id="patient-problem" placeholder="যেমন: কোমর ব্যথা, ডায়াবেটিস চেকআপ, গর্ভকালীন চেকআপ..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-md transition-all cursor-pointer">
+                    সিরিয়াল নিশ্চিত করুন ও টোকেন স্লিপ নিন
+                </button>
+            </form>
+
+            <!-- Printable Token Slip View -->
+            <div id="booking-slip-view" class="hidden p-6 space-y-5">
+                <div id="printable-area" class="border-2 border-dashed border-emerald-700 rounded-2xl p-5 bg-emerald-50/40 space-y-4">
+                    <div class="text-center border-b border-emerald-200 pb-3">
+                        <h4 class="text-base font-extrabold text-emerald-950">সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার</h4>
+                        <p class="text-xs text-slate-600">কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী</p>
+                        <p class="text-xs font-bold text-emerald-800 mt-0.5">হটলাইন: ০১৭১৬-৬১৮২৬১</p>
+                    </div>
+
+                    <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-emerald-200">
+                        <div>
+                            <span class="text-[11px] text-slate-500 block">সিরিয়াল টোকেন নম্বর</span>
+                            <span id="slip-serial-no" class="text-xl font-extrabold text-emerald-800">#SD-104</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[11px] text-slate-500 block">তারিখ</span>
+                            <span id="slip-date" class="text-sm font-bold text-slate-900"></span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5 text-xs sm:text-sm">
+                        <div class="flex justify-between"><span class="text-slate-500">ডাক্তার:</span> <strong id="slip-doctor" class="text-slate-900 text-right"></strong></div>
+                        <div class="flex justify-between"><span class="text-slate-500">সাক্ষাতের সময়:</span> <strong id="slip-schedule" class="text-emerald-800 text-right"></strong></div>
+                        <div class="flex justify-between"><span class="text-slate-500">রোগীর নাম:</span> <strong id="slip-patient" class="text-slate-900"></strong></div>
+                        <div class="flex justify-between"><span class="text-slate-500">বয়স ও মোবাইল:</span> <strong id="slip-contact" class="text-slate-900"></strong></div>
+                        <div id="slip-problem-row" class="flex justify-between"><span class="text-slate-500">সমস্যা:</span> <strong id="slip-problem" class="text-slate-900 text-right"></strong></div>
+                    </div>
+
+                    <p class="text-[11px] text-center text-slate-500 pt-2 border-t border-emerald-200">
+                        * চেম্বারে আসার পর রিসেপশনে এই টোকেন নম্বরটি দেখান।
+                    </p>
+                </div>
+
+                <div class="flex gap-3 no-print">
+                    <button type="button" onclick="window.print()" class="flex-1 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>স্লিপ প্রিন্ট / PDF সেভ</span>
+                    </button>
+                    <button type="button" onclick="closeBookingModal()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm cursor-pointer">
+                        বন্ধ করুন
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: ONLINE LAB REPORT PORTAL
+    ====================================================================== -->
+    <div id="report-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-100 overflow-hidden my-8 font-bengali">
+            <div class="bg-teal-900 text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <span class="text-xs text-teal-200 font-semibold">ডিজিটাল ল্যাব রিপোর্ট পোর্টাল</span>
+                    <h3 class="text-lg font-extrabold">অনলাইন রিপোর্ট দেখুন ও ডাউনলোড করুন</h3>
+                </div>
+                <button type="button" onclick="closeReportModal()" class="p-2 rounded-xl hover:bg-white/10 text-white cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <form onsubmit="lookupReport(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ইনভয়েস / রিসিট নম্বর (Invoice ID) *</label>
+                        <input type="text" id="report-invoice-id" value="SD-2026-104" required placeholder="যেমন: SD-2026-104" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono font-bold uppercase focus:outline-none focus:ring-2 focus:ring-teal-600">
+                    </div>
+                    <button type="submit" class="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-md transition-all cursor-pointer">
+                        রিপোর্ট খুঁজুন
+                    </button>
+                </form>
+
+                <div id="report-result-card" class="border border-slate-200 rounded-2xl p-4 bg-slate-50 space-y-3">
+                    <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                        <div>
+                            <span class="text-[11px] font-bold text-emerald-700 uppercase">Verified Lab Report</span>
+                            <h4 class="font-extrabold text-slate-900 text-sm">মোঃ আব্দুল করিম (বয়স: ৪৮)</h4>
+                            <p class="text-xs text-slate-500">Invoice: SD-2026-104 • Ref: ডাঃ দেবাংশু ভৌমিক মিথুন</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Ready</span>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <div class="flex justify-between p-2 rounded-lg bg-white border border-slate-100">
+                            <span class="font-semibold text-slate-700">HbA1c (Glycated Hemoglobin)</span>
+                            <span class="font-extrabold text-emerald-800">6.4% (Controlled)</span>
+                        </div>
+                        <div class="flex justify-between p-2 rounded-lg bg-white border border-slate-100">
+                            <span class="font-semibold text-slate-700">Fasting Blood Glucose</span>
+                            <span class="font-extrabold text-slate-900">5.8 mmol/L</span>
+                        </div>
+                        <div class="flex justify-between p-2 rounded-lg bg-white border border-slate-100">
+                            <span class="font-semibold text-slate-700">Serum Creatinine</span>
+                            <span class="font-extrabold text-slate-900">0.95 mg/dL</span>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="showToast('ল্যাব রিপোর্ট PDF ডাউনলোড শুরু হয়েছে।')" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>সম্পূর্ণ প্যাথলজি রিপোর্ট ডাউনলোড করুন</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 3: HOME SAMPLE COLLECTION REQUEST
+    ====================================================================== -->
+    <div id="home-collection-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-100 overflow-hidden my-8 font-bengali">
+            <div class="bg-amber-500 text-slate-950 px-6 py-4 flex items-center justify-between">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider">সেনবাগ ও পার্শ্ববর্তী এলাকা</span>
+                    <h3 class="text-lg font-extrabold">হোম স্যাম্পল কালেকশন অনুরোধ</h3>
+                </div>
+                <button type="button" onclick="closeHomeCollectionModal()" class="p-2 rounded-xl hover:bg-black/10 text-slate-950 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitHomeCollection(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">রোগীর নাম *</label>
+                    <input type="text" required placeholder="রোগীর পূর্ণ নাম" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">মোবাইল নম্বর *</label>
+                    <input type="tel" required placeholder="01XXXXXXXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">পূর্ণ ঠিকানা (সেনবাগ উপজেলা) *</label>
+                    <input type="text" required placeholder="গ্রাম / রোড / বাড়ির নাম, সেনবাগ, নোয়াখালী" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">প্রয়োজনীয় পরীক্ষাসমূহ</label>
+                    <textarea id="home-collection-tests" rows="2" placeholder="যেমন: CBC, HbA1c, Fasting Sugar, Lipid Profile..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-md transition-all cursor-pointer">
+                    হোম কালেকশন নিশ্চিত করুন
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 4: CONSULT DIABETOLOGIST (ডাঃ দেবাংশু ভৌমিক মিথুন + ১০টি লক্ষণ)
+    ====================================================================== -->
+    <div id="diabetologist-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-3xl w-full shadow-2xl border border-slate-100 overflow-hidden my-8">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-emerald-900 via-teal-900 to-emerald-950 text-white px-6 py-5 flex items-start justify-between gap-4">
+                <div class="flex items-start gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-400/20 border border-amber-400/60 text-amber-300 flex items-center justify-center shrink-0">
+                        <i data-lucide="activity" class="w-7 h-7"></i>
+                    </div>
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold font-bengali mb-1">
+                            ডায়াবেটিস কনসালটেশন ইউনিট
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold font-bengali text-white leading-tight">
+                            ডাঃ দেবাংশু ভৌমিক মিথুন
+                        </h3>
+                        <p class="text-xs sm:text-sm text-amber-300 font-bold font-bengali">
+                            জেনারেল ফিজিশিয়ান ও ডায়াবেটোলজিস্ট
+                        </p>
+                        <p class="text-[11px] sm:text-xs text-emerald-200 font-bengali mt-0.5">
+                            এমবিবিএস (সিএইচ), সিসিডি (বারডেম) • বিএমডিসি রেজিঃ নং-৭১৬৪২ • প্রতিদিন সকাল ৯টা – রাত ৮টা
+                        </p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeDiabetologistModal()" class="p-2 rounded-xl hover:bg-white/10 text-white cursor-pointer shrink-0" aria-label="Close">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Body: 10 Diabetes Conditions & Symptoms -->
+            <div class="p-6 max-h-[70vh] overflow-y-auto space-y-5 font-bengali">
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex items-center gap-3">
+                    <i data-lucide="info" class="w-5 h-5 text-emerald-700 shrink-0"></i>
+                    <p class="text-xs sm:text-sm font-bold text-emerald-950">
+                        নিচের ১০টি ডায়াবেটিস রোগ ও এর লক্ষণগুলোর কোনোটি দেখা দিলে দেরি না করে ডাঃ দেবাংশু ভৌমিক মিথুনের পরামর্শ নিন:
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <strong class="text-emerald-900 block font-extrabold">১. ঘন ঘন প্রস্রাব হওয়া (Polyuria)</strong>
+                        <span class="text-slate-600 text-xs mt-1 block">বিশেষ করে রাতে বারবার প্রস্রাবের চাপ অনুভব করা।</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <strong class="text-emerald-900 block font-extrabold">২. অতিরিক্ত পিপাসা লাগা (Polydipsia)</strong>
+                        <span class="text-slate-600 text-xs mt-1 block">প্রচুর পানি পান করার পরও গলা ও মুখ শুকিয়ে যাওয়া।</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <strong class="text-emerald-900 block font-extrabold">৩. অতিরিক্ত ক্ষুধা লাগা (Polyphagia)</strong>
+                        <span class="text-slate-600 text-xs mt-1 block">স্বাভাবিক খাবার খাওয়ার পরও বারবার ক্ষুধা অনুভব করা।</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <strong class="text-emerald-900 block font-extrabold">৪. হঠাৎ ওজন কমে যাওয়া</strong>
+                        <span class="text-slate-600 text-xs mt-1 block">ডায়েট বা ব্যায়াম ছাড়াই শরীরের ওজন দ্রুত কমে যাওয়া।</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <strong class="text-emerald-900 block font-extrabold">৫. অতিরিক্ত ক্লান্তি ও দুর্বলতা</strong>
+                        <span class="text-slate-600 text-xs mt-1 block">সারাদিন শরীরে শক্তি না পাওয়া এবং অল্প পরিশ্রমেই হাঁপিয়ে ওঠা।</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <strong class="text-emerald-900 block font-extrabold">৬. চোখে ঝাপসা দেখা (Diabetic Retinopathy)</strong>
+                        <span class="text-slate-600 text-xs mt-1 block">রক্তে শর্করা বেড়ে যাওয়ার কারণে দৃষ্টিশক্তি ঝাপসা বা অস্পষ্ট হয়ে যাওয়া।</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <strong class="text-emerald-900 block font-extrabold">৭. ক্ষত বা ঘা দেরিতে শুকানো</strong>
+                        <span class="text-slate-600 text-xs mt-1 block">শরীরের কোনো অংশ কেটে গেলে বা ছড়ে গেলে তা শুকাতে স্বাভাবিকের চেয়ে অনেক বেশি সময় লাগা।</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <strong class="text-emerald-900 block font-extrabold">৮. হাত-পা ঝিনঝিন করা বা অবশ ভাব (Neuropathy)</strong>
+                        <span class="text-slate-600 text-xs mt-1 block">পায়ের তলা জ্বালাপোড়া করা, সুচ ফোটার মতো ব্যথা বা অবশ অনুভূত হওয়া।</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <strong class="text-emerald-900 block font-extrabold">৯. ত্বকে চুলকানি ও বারবার সংক্রমণ</strong>
+                        <span class="text-slate-600 text-xs mt-1 block">ত্বক শুষ্ক হয়ে যাওয়া এবং ফাঙ্গাল বা ব্যাকটেরিয়াল ইনফেকশন বারবার হওয়া।</span>
+                    </div>
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                        <strong class="text-emerald-900 block font-extrabold">১০. টাইপ-১, টাইপ-২ ও গর্ভকালীন ডায়াবেটিস (GDM) জটিলতা</strong>
+                        <span class="text-slate-600 text-xs mt-1 block">রক্তে গ্লুকোজের মাত্রা অনিয়ন্ত্রিত থাকা, বুক ধড়ফড় করা বা মাথা ঘোরা।</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 font-bengali">
+                <button type="button" onclick="closeDiabetologistModal(); openDoctorProfile('dr-debangshu-bhowmik-mithun');" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-emerald-900 border border-emerald-300 font-bold text-xs sm:text-sm cursor-pointer">
+                    সম্পূর্ণ প্রোফাইল দেখুন
+                </button>
+                <button type="button" onclick="closeDiabetologistModal(); openBookingModal(104);" class="flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                    <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                    <span>ডাঃ দেবাংশু ভৌমিক মিথুনের সিরিয়াল নিন</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 text-sm font-semibold font-bengali">
+        <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT APPLICATION LOGIC
+    ====================================================================== -->
+    <script>
+        // 1. COMPLETE SPECIALIST DOCTORS DATA (VERIFIED FROM CHAMBER BANNERS)
+        const DOCTORS = [
+            {
+                id: 101,
+                slug: "dr-khaleda-yasmin",
+                serialNumber: "০১",
+                name: "ডাঃ খালেদা ইয়াসমিন",
+                designation: "মাতৃস্বাস্থ্য, গাইনি, প্রসূতি ও আল্ট্রাসাউন্ড বিশেষজ্ঞ",
+                department: "গাইনি ও প্রসূতি",
+                degrees: "এমবিবিএস (ডিইউ), পিজিটি (গাইনি এন্ড অবস), ডিএমইউ (আল্ট্রা), সিএমইউ (আল্ট্রা), সিসিডি (বারডেম), এমসিজিপি (গাইনি এন্ড অবস এন্ডোক্রাইন)",
+                hospital: "সরকারি বিডিএস মেটারনিটি হাসপাতাল, সদর, নোয়াখালী",
+                bmdc: "এ-৮১২২৪",
+                available: true,
+                statusText: "নিয়মিত চেম্বার",
+                days: "প্রতি রবিবার, সোমবার, মঙ্গলবার, বুধবার এবং শুক্রবার",
+                hours: "বিকাল ৪:০০টা থেকে রাত ৮:০০টা পর্যন্ত",
+                room: "কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা",
+                hotline: "০১৭১৬-৬১৮২৬১",
+                bio: "ডাঃ খালেদা ইয়াসমিন মাতৃস্বাস্থ্য, গাইনি ও প্রসূতি রোগের অভিজ্ঞ চিকিৎসক। তিনি স্পেশাল ট্রেইন্ড ইন টিভিএস আল্ট্রা, ব্রেস্ট ও থাইরয়েড আল্ট্রাসাউন্ড এবং স্বাভাবিক প্রসব পরামর্শে বিশেষ দক্ষ।",
+                services: [
+                    "গাইনি ও প্রসূতি চিকিৎসা",
+                    "অভিজ্ঞ আল্ট্রাসাউন্ড (টিভিএস, ব্রেস্ট ও থাইরয়েড)",
+                    "স্বাভাবিক প্রসব পরামর্শ",
+                    "স্ত্রী রোগের চিকিৎসা",
+                    "থাইরয়েড ও হরমোনজনিত সমস্যা",
+                    "ব্রেস্ট ও স্তন স্বাস্থ্য পরামর্শ"
+                ],
+                symptoms: [
+                    "গর্ভকালীন নিয়মিত চেকআপ ও ঝুঁকিপূর্ণ গর্ভাবস্থার চিকিৎসা",
+                    "অনিয়মিত মাসিক, অতিরিক্ত রক্তক্ষরণ বা মাসিকের সময় তীব্র ব্যথা",
+                    "জরায়ুতে টিউমার (ফাইব্রয়েড), ওভারিয়ান সিস্ট বা সাদা স্রাবের সমস্যা",
+                    "থাইরয়েড ও হরমোনজনিত জটিলতার কারণে সন্তান ধারণে বিলম্ব",
+                    "স্তনে চাকা অনুভব করা, ব্যথা বা ব্রেস্ট ও থাইরয়েড আল্ট্রাসাউন্ড পরীক্ষা"
+                ]
+            },
+            {
+                id: 102,
+                slug: "dr-kishore-kumar-halder",
+                serialNumber: "০২",
+                name: "সহযোগী অধ্যাপক ডাঃ কিশোর কুমার হালদার",
+                designation: "নাক, কান ও গলা রোগ বিশেষজ্ঞ ও হেড-নেক সার্জন",
+                department: "নাক, কান ও গলা (ENT)",
+                degrees: "এমবিবিএস, বিসিএস (স্বাস্থ্য), এম.এস (নাক, কান ও গলা)",
+                hospital: "সহযোগী অধ্যাপক ও বিভাগীয় প্রধান (ইএনটি বিভাগ), আব্দুল মালেক উকিল মেডিকেল কলেজ, নোয়াখালী",
+                bmdc: "২৬৩৩৭",
+                available: true,
+                statusText: "প্রতি বৃহস্পতিবার",
+                days: "প্রতি বৃহস্পতিবার",
+                hours: "সন্ধ্যা ৬:৩০মিঃ থেকে রাত ৭:৩০ মিঃ",
+                room: "কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা",
+                hotline: "০১৭১৬-৬১৮২৬১",
+                bio: "সহযোগী অধ্যাপক ডাঃ কিশোর কুমার হালদার নোয়াখালী অঞ্চলের প্রখ্যাত নাক, কান ও গলা রোগ বিশেষজ্ঞ এবং হেড-নেক সার্জন।",
+                services: [
+                    "নাক, কান ও গলা রোগের চিকিৎসা ও অপারেশন",
+                    "টনসিল ও এডিনয়েড সমস্যা",
+                    "সাইনোসাইটিস ও নাকের পলিপাস",
+                    "কানের পর্দা ফাটা ও শ্রবণশক্তি হ্রাস",
+                    "গলার স্বর বসে যাওয়া ও থাইরয়েড টিউমার"
+                ],
+                symptoms: [
+                    "কানে ব্যথা, কান দিয়ে পুঁজ বা পানি পড়া এবং কানে কম শোনা",
+                    "নাক বন্ধ থাকা, নাকের হাড় বাঁকা, পলিপাস বা দীর্ঘদিনের সাইনোসাইটিস",
+                    "ঘন ঘন টনসিল ফুলে যাওয়া, গলা ব্যথা বা খাবার গিলতে কষ্ট হওয়া",
+                    "দীর্ঘদিন গলার স্বর ভেঙে থাকা বা গলায় চাকা/টিউমার অনুভব করা",
+                    "নাক ডাকা ও অ্যালার্জিজনিত হাঁচি-কাশির স্থায়ী চিকিৎসা"
+                ]
+            },
+            {
+                id: 103,
+                slug: "dr-tahmina-akter-mona",
+                serialNumber: "০৩",
+                name: "ডাঃ তাহমিনা আক্তার মুনা",
+                designation: "গাইনি, প্রসূতি ও স্ত্রীরোগ বিশেষজ্ঞ ও সার্জন",
+                department: "গাইনি ও প্রসূতি",
+                degrees: "এমবিবিএস, বিসিএস (স্বাস্থ্য), ডিজিও (গাইনি এন্ড অবস্) - ঢাকা মেডিকেল কলেজ হাসপাতাল, এসিএস-এফএফ (আমেরিকা), সিএমইউ (আল্ট্রা)",
+                hospital: "উপজেলা স্বাস্থ্য কমপ্লেক্স, সেনবাগ, নোয়াখালী",
+                bmdc: "A-105275",
+                available: true,
+                statusText: "বৃহস্পতি ও শনিবার",
+                days: "প্রতি বৃহস্পতিবার এবং শনিবার",
+                hours: "বিকাল ৫:০০টা - রাত ৮:০০টা পর্যন্ত",
+                room: "কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা",
+                hotline: "০১৭১৬-৬১৮২৬১",
+                bio: "ডাঃ তাহমিনা আক্তার মুনা ঢাকা মেডিকেল কলেজ হাসপাতাল থেকে ডিজিও (গাইনি এন্ড অবস্) ডিগ্রিপ্রাপ্ত অভিজ্ঞ গাইনি ও প্রসূতি রোগ বিশেষজ্ঞ ও সার্জন।",
+                services: [
+                    "গর্ভকালীন নিয়মিত চেকআপ",
+                    "নিরাপদ মাতৃত্ব সেবা ও সিজারিয়ান অপারেশন",
+                    "বন্ধ্যাত্ব পরামর্শ ও চিকিৎসা",
+                    "মাসিকের সমস্যার চিকিৎসা",
+                    "নারীদের সকল গাইনি রোগের চিকিৎসা"
+                ],
+                symptoms: [
+                    "গর্ভকালীন নিয়মিত চেকআপ ও নিরাপদ প্রসব পরিকল্পনা",
+                    "সন্তান ধারণে অক্ষমতা বা বন্ধ্যাত্বজনিত সমস্যার চিকিৎসা",
+                    "অনিয়মিত ঋতুস্রাব, তলপেটে ব্যথা ও জরায়ুর যেকোনো জটিলতা",
+                    "গর্ভকালীন উচ্চ রক্তচাপ ও ডায়াবেটিস ব্যবস্থাপনা"
+                ]
+            },
+            {
+                id: 104,
+                slug: "dr-debangshu-bhowmik-mithun",
+                serialNumber: "০৪",
+                name: "ডাঃ দেবাংশু ভৌমিক মিথুন",
+                designation: "ডায়াবেটিস, মেডিসিন ও চর্ম এলার্জি রোগ চিকিৎসক",
+                department: "ডায়াবেটিস ও মেডিসিন",
+                degrees: "এমবিবিএস (সিএইচ), সিসিডি (বারডেম)",
+                hospital: "জেনারেল ফিজিশিয়ান ও ডায়াবেটোলজিস্ট, সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার",
+                bmdc: "৭১৬৪২",
+                available: true,
+                statusText: "অ্যাভেইলেবল (প্রতিদিন)",
+                days: "প্রতিদিন (শনিবার থেকে শুক্রবার)",
+                hours: "সকাল ৯:০০টা থেকে রাত ৮:০০টা পর্যন্ত",
+                room: "কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা",
+                hotline: "০১৭১৬-৬১৮২৬১",
+                bio: "ডাঃ দেবাংশু ভৌমিক মিথুন বারডেম থেকে সিসিডি ডিগ্রিপ্রাপ্ত অভিজ্ঞ ডায়াবেটোলজিস্ট, মেডিসিন এবং চর্ম ও অ্যালার্জি রোগ চিকিৎসক। তিনি প্রতিদিন সকাল ৯টা থেকে রাত ৮টা পর্যন্ত নিয়মিত রোগী দেখেন।",
+                services: [
+                    "ডায়াবেটিস নিয়ন্ত্রণ ও ইনসুলিন থেরাপি",
+                    "মেডিসিন ও উচ্চ রক্তচাপ চিকিৎসা",
+                    "চর্ম, এলার্জি, একজিমা ও ফাঙ্গাল ইনফেকশন",
+                    "গ্যাস্ট্রিক, আলসার ও লিভার সমস্যা",
+                    "দীর্ঘমেয়াদী জ্বর ও শারীরিক দুর্বলতা"
+                ],
+                symptoms: [
+                    "ঘন ঘন প্রস্রাব হওয়া, অতিরিক্ত পিপাসা লাগা ও হঠাৎ ওজন কমে যাওয়া",
+                    "অনিয়ন্ত্রিত ডায়াবেটিস, হাত-পা ঝিনঝিন করা বা জ্বালাপোড়া",
+                    "চর্মরোগ, চুলকানি, দাদ, একজিমা ও দীর্ঘদিনের অ্যালার্জি",
+                    "উচ্চ রক্তচাপ (প্রেসার), মাথাব্যথা, জ্বর, কাশি ও গ্যাস্ট্রিকের সমস্যা"
+                ]
+            },
+            {
+                id: 105,
+                slug: "dr-md-mehedi-hasan",
+                serialNumber: "০৫",
+                name: "সহঃ অধ্যাপক ডাঃ মোঃ মেহেদী হাসান",
+                designation: "হাড়-জোড়া, ভাঙ্গা, বাত-ব্যথা, পঙ্গু রোগ বিশেষজ্ঞ ও অর্থোপেডিক প্লাস্টিক সার্জন",
+                department: "অর্থোপেডিক ও ট্রমা",
+                degrees: "এমবিবিএস, ডি-অর্থো (নিটোর), এফসিপিএস এফপি (প্লাস্টিক সার্জারী)",
+                hospital: "সহকারী অধ্যাপক, অর্থোপেডিক এবং ট্রমা সার্জারী, ইস্টার্ন মেডিকেল কলেজ হাসপাতাল",
+                bmdc: "এ-৮২০৩১",
+                available: true,
+                statusText: "প্রতি শুক্রবার",
+                days: "প্রতি শুক্রবার",
+                hours: "বিকাল ৪:০০টা থেকে রাত ৮:০০টা পর্যন্ত",
+                room: "কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা",
+                hotline: "০১৭১৬-৬১৮২৬১",
+                bio: "সহকারী অধ্যাপক ডাঃ মোঃ মেহেদী হাসান নিটোর (পঙ্গু হাসপাতাল) থেকে ডি-অর্থো ডিগ্রিপ্রাপ্ত অভিজ্ঞ হাড়-জোড়া, ট্রমা ও অর্থোপেডিক প্লাস্টিক সার্জন।",
+                services: [
+                    "হাড় ভাঙ্গা ও জোড়া সরে যাওয়ার চিকিৎসা",
+                    "কোমর, ঘাড় ও হাঁটুর বাত-ব্যথা",
+                    "মেরুদণ্ড ও ডিস্ক প্রলাপ্স (PLID)",
+                    "রগ টান খাওয়া ও স্পোর্টস ইনজুরি",
+                    "অর্থোপেডিক প্লাস্টিক ও রিকনস্ট্রাকটিভ সার্জারি"
+                ],
+                symptoms: [
+                    "কারো হাড়ের ব্যথা বা দুর্ঘটনায় হাত-পা বা শরীরের হাড় ভেঙে গেছে",
+                    "হাঁটুর গিরায় তীব্র ব্যথা, ফুলে যাওয়া বা হাঁটতে সমস্যা হচ্ছে",
+                    "পা মচকে বা উল্টে গেছে, রগ টান খেয়েছে বা মাংসপেশিতে আঘাত লেগেছে",
+                    "দীর্ঘদিনের কোমর ব্যথা, ঘাড় ব্যথা, মেরুদণ্ডের ব্যথা বা হাত-পা ঝিনঝিন করা",
+                    "বাত-ব্যথা (আর্থ্রাইটিস), জয়েন্ট শক্ত হয়ে যাওয়া বা বাঁকা হাড়ের চিকিৎসা"
+                ]
+            },
+            {
+                id: 106,
+                slug: "dr-shukla-bakshi",
+                serialNumber: "০৬",
+                name: "ডাঃ শুক্লা বকসী",
+                designation: "নবজাতক, শিশু ও কিশোর রোগ বিশেষজ্ঞ",
+                department: "নবজাতক ও শিশু",
+                degrees: "এমবিবিএস, এফসিপিএস (শিশু)",
+                hospital: "শিশু রোগ বিশেষজ্ঞ, সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার",
+                bmdc: "A-74820",
+                available: true,
+                statusText: "নিয়মিত চেম্বার",
+                days: "প্রতিদিন (মঙ্গলবার ও বুধবার বন্ধ)",
+                hours: "বিকাল ৫:০০টা থেকে রাত ৮:০০টা পর্যন্ত",
+                room: "কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা",
+                hotline: "০১৭১৬-৬১৮২৬১",
+                bio: "ডাঃ শুক্লা বকসী নবজাতক, শিশু ও কিশোরদের সকল ধরনের রোগ, পুষ্টি ও শারীরিক বৃদ্ধির সমস্যায় অভিজ্ঞ শিশু রোগ বিশেষজ্ঞ।",
+                services: [
+                    "নবজাতকের জন্ডিস ও জন্মগত সমস্যার চিকিৎসা",
+                    "শিশুদের নিউমোনিয়া, ঠান্ডা-কাশি ও শ্বাসকষ্ট",
+                    "শিশুদের ডায়রিয়া, বমি ও পেটের পীড়া",
+                    "শিশুর ওজন না বাড়া ও পুষ্টি পরামর্শ",
+                    "কিশোর-কিশোরীদের স্বাস্থ্য ও টিকা পরামর্শ"
+                ],
+                symptoms: [
+                    "নবজাতকের জন্ডিস, ঠিকমতো দুধ না টানা বা অতিরিক্ত কান্নাকাটি করা",
+                    "শিশুদের জ্বর, সর্দি-কাশি, নিউমোনিয়া বা বুকে কফ জমে শ্বাসকষ্ট হওয়া",
+                    "বারবার পাতলা পায়খানা, বমি, পেট ব্যথা বা খাবারে অরুচি",
+                    "শিশুর বয়স অনুযায়ী ওজন ও উচ্চতা না বাড়া"
+                ]
+            },
+            {
+                id: 107,
+                slug: "dr-mahfuzur-rahman",
+                serialNumber: "০৭",
+                name: "ডাঃ মাহফুজুর রহমান",
+                designation: "মেডিসিন ও হৃদরোগ বিশেষজ্ঞ",
+                department: "হৃদরোগ ও মেডিসিন",
+                degrees: "এমবিবিএস, বিসিএস (স্বাস্থ্য), এফসিপিএস (কার্ডিওলজি) এফপি, পিজিটি (মেডিসিন), সিএমইউ (আল্ট্রা), সিসিএইচ (হাইপারটেনশন)",
+                hospital: "ঢাকা মেডিকেল কলেজ হাসপাতাল ও উপজেলা স্বাস্থ্য কমপ্লেক্স, বেগমগঞ্জ, নোয়াখালী",
+                bmdc: "১১৭১৩৫",
+                available: true,
+                statusText: "প্রতি শুক্রবার",
+                days: "প্রতি শুক্রবার",
+                hours: "বিকাল ৫:০০টা থেকে রাত ৮:০০টা পর্যন্ত",
+                room: "কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা",
+                hotline: "০১৭১৬-৬১৮২৬১",
+                bio: "ডাঃ মাহফুজুর রহমান মেডিসিন, উচ্চ রক্তচাপ ও হৃদরোগ চিকিৎসায় অভিজ্ঞ চিকিৎসক।",
+                services: [
+                    "হৃদরোগ ও বুক ধড়ফড় করার চিকিৎসা",
+                    "অনিয়ন্ত্রিত উচ্চ রক্তচাপ (হাইপারটেনশন)",
+                    "বুকে ব্যথা ও শ্বাসকষ্ট নির্ণয়",
+                    "কোলেস্টেরল ও রক্তনালীর ব্লক প্রতিরোধ",
+                    "জেনারেল মেডিসিন ও বাতজ্বর"
+                ],
+                symptoms: [
+                    "বুকে ব্যথা, বুক চাপা ধরা বা বুক ধড়ফড় করা",
+                    "অল্প পরিশ্রমে বা সিঁড়ি ভাঙলে হাঁপিয়ে ওঠা ও শ্বাসকষ্ট হওয়া",
+                    "উচ্চ রক্তচাপ (হাই প্রেসার), মাথা ঘোরা বা ঘাড় ব্যথা",
+                    "পা ফুলে যাওয়া, কোলেস্টেরল বেড়ে যাওয়া ও হৃদরোগের ঝুঁকি পরীক্ষা"
+                ]
+            },
+            {
+                id: 108,
+                slug: "dr-emran-hossain-chowdhury",
+                serialNumber: "০৮",
+                name: "ডাঃ এমরান হোসেন চৌধুরী",
+                designation: "মেডিসিন ও হৃদরোগ চিকিৎসক",
+                department: "হৃদরোগ ও মেডিসিন",
+                degrees: "এমবিবিএস (ঢাকা), পিজিটি (মেডিসিন ও কার্ডিওলজি)",
+                hospital: "কনসালটেন্ট, মেডিসিন ও কার্ডিওলজি ইউনিট",
+                bmdc: "A-88412",
+                available: true,
+                statusText: "নিয়মিত চেম্বার",
+                days: "শনি, সোম ও বুধবার",
+                hours: "বিকাল ৪:০০টা থেকে রাত ৮:০০টা পর্যন্ত",
+                room: "কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা",
+                hotline: "০১৭১৬-৬১৮২৬১",
+                bio: "ডাঃ এমরান হোসেন চৌধুরী সেনবাগ এলাকায় মেডিসিন ও হৃদরোগ চিকিৎসায় নিবেদিতপ্রাণ চিকিৎসক।",
+                services: [
+                    "মেডিসিন ও হৃদরোগ পরামর্শ",
+                    "উচ্চ রক্তচাপ ও ডায়াবেটিস সমন্বিত চিকিৎসা",
+                    "শ্বাসকষ্ট, অ্যাজমা ও ফুসফুসের রোগ",
+                    "গ্যাস্ট্রোএন্টারোলজি ও লিভার সমস্যা"
+                ],
+                symptoms: [
+                    "দীর্ঘদিনের জ্বর, শারীরিক দুর্বলতা ও রক্তশূন্যতা",
+                    "উচ্চ রক্তচাপ, বুকে ব্যথা ও শ্বাসকষ্ট",
+                    "গ্যাস্ট্রিক, বুক জ্বালাপোড়া ও হজমের সমস্যা"
+                ]
+            },
+            {
+                id: 109,
+                slug: "dr-kaniz-fatema-anika",
+                serialNumber: "০৯",
+                name: "ডাঃ কানিজ ফাতেমা আনিকা",
+                designation: "গাইনি, চর্ম ও গ্যাস্ট্রো-লিভার রোগ চিকিৎসক",
+                department: "গাইনি ও প্রসূতি",
+                degrees: "এমবিবিএস (আর্মি মেডিকেল কলেজ), পিজিটি (গাইনি ও মেডিসিন)",
+                hospital: "মহিলা ও পরিবার স্বাস্থ্য পরামর্শক",
+                bmdc: "A-94310",
+                available: true,
+                statusText: "নিয়মিত চেম্বার",
+                days: "রবি, মঙ্গল ও বৃহস্পতিবার",
+                hours: "বিকাল ৪:০০টা থেকে রাত ৮:০০টা পর্যন্ত",
+                room: "কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা",
+                hotline: "০১৭১৬-৬১৮২৬১",
+                bio: "ডাঃ কানিজ ফাতেমা আনিকা নারী ও শিশুদের গাইনি, চর্ম ও গ্যাস্ট্রো-লিভার রোগের যত্নশীল চিকিৎসক।",
+                services: [
+                    "মহিলাদের গাইনি ও মাসিকজনিত সমস্যা",
+                    "চর্ম, অ্যালার্জি ও ব্রণের চিকিৎসা",
+                    "গ্যাস্ট্রিক, অ্যাসিডিটি ও লিভারের সমস্যা",
+                    "মা ও শিশুর সাধারণ স্বাস্থ্য পরামর্শ"
+                ],
+                symptoms: [
+                    "মহিলাদের অনিয়মিত মাসিক, তলপেটে ব্যথা ও গাইনি সমস্যা",
+                    "ত্বকের অ্যালার্জি, চুলকানি, র‍্যাশ ও ব্রণের সমস্যা",
+                    "পেট ফাঁপা, অ্যাসিডিটি, কোষ্ঠকাঠিন্য ও লিভারের জটিলতা"
+                ]
+            }
+        ];
+
+        // 2. DIAGNOSTIC TESTS DATA
+        const TESTS = [
+            { id: 1, name: "HbA1c (Glycated Hemoglobin)", category: "Diabetes", price: 850, prep: "খালি পেটের প্রয়োজন নেই • রিপোর্ট ২ ঘণ্টায়" },
+            { id: 2, name: "Fasting & 2hrs ABF Blood Glucose", category: "Diabetes", price: 300, prep: "৮-১০ ঘণ্টা খালি পেটে থাকতে হবে" },
+            { id: 3, name: "Oral Glucose Tolerance Test (OGTT)", category: "Diabetes", price: 450, prep: "গর্ভকালীন ডায়াবেটিস নির্ণয়ে জরুরি" },
+            { id: 4, name: "Complete Blood Count (CBC)", category: "Pathology", price: 450, prep: "যেকোনো সময় স্যাম্পল দেওয়া যায়" },
+            { id: 5, name: "Fasting Lipid Profile", category: "Cardiac", price: 950, prep: "১০-১২ ঘণ্টা খালি পেটে থাকতে হবে" },
+            { id: 6, name: "Serum Creatinine (Kidney Function)", category: "Pathology", price: 400, prep: "খালি পেটের প্রয়োজন নেই" },
+            { id: 7, name: "Thyroid Profile (TSH, FT3, FT4)", category: "Pathology", price: 1450, prep: "সকালে স্যাম্পল দেওয়া উত্তম" },
+            { id: 8, name: "SGPT / ALT (Liver Function)", category: "Pathology", price: 450, prep: "খালি পেটের প্রয়োজন নেই" },
+            { id: 9, name: "Digital X-Ray Chest P/A View", category: "Imaging", price: 550, prep: "১০০% ডিজিটাল এক্স-রে • তাৎক্ষণিক ফিল্ম" },
+            { id: 10, name: "4D Ultrasonography (Whole Abdomen / Pregnancy)", category: "Imaging", price: 1200, prep: "পরীক্ষার আগে পর্যাপ্ত পানি পান করুন" },
+            { id: 11, name: "TVS / Breast / Thyroid Ultrasonogram", category: "Imaging", price: 1500, prep: "বিশেষজ্ঞ মহিলা ডাক্তার দ্বারা পরিচালিত" },
+            { id: 12, name: "Digital 12-Lead ECG", category: "Cardiac", price: 350, prep: "তাৎক্ষণিক রিপোর্ট প্রদান করা হয়" }
+        ];
+
+        // APPLICATION STATE
+        let currentDept = 'All';
+        let currentTestCat = 'All';
+        let selectedTestIds = new Set([1, 2]);
+
+        // RENDER DOCTOR DIRECTORY CARDS
+        function renderDoctors() {
+            const grid = document.getElementById('doctors-grid');
+            if (!grid) return;
+
+            const query = (document.getElementById('doctor-search')?.value || '').trim().toLowerCase();
+
+            const filtered = DOCTORS.filter(doc => {
+                const matchesDept = currentDept === 'All' || doc.department === currentDept;
+                const searchableText = `${doc.name} ${doc.designation} ${doc.department} ${doc.degrees} ${doc.services.join(' ')} ${doc.symptoms.join(' ')}`.toLowerCase();
+                const matchesQuery = !query || searchableText.includes(query);
+                return matchesDept && matchesQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-emerald-900/40 rounded-3xl border border-emerald-800 font-bengali">
+                        <p class="text-lg font-bold text-emerald-100">দুঃখিত, এই নামে কোনো বিশেষজ্ঞ ডাক্তার পাওয়া যায়নি।</p>
+                        <button type="button" onclick="setDeptFilter('All'); document.getElementById('doctor-search').value=''; renderDoctors();" class="mt-3 px-4 py-2 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer">সব ডাক্তার দেখুন</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(doc => `
+                <article onclick="openDoctorProfile('${doc.slug}')" class="group bg-white text-slate-900 rounded-3xl p-6 shadow-xl border border-emerald-100/20 hover:border-amber-400 hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between font-bengali">
+                    <div class="space-y-4">
+                        <!-- Top Serial Number & Availability -->
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">
+                                ডাক্তার নং: ${doc.serialNumber}
+                            </span>
+                            <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                ${doc.statusText}
+                            </span>
+                        </div>
+
+                        <!-- Name, Designation & Degrees -->
+                        <div>
+                            <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-emerald-800 transition-colors leading-snug">
+                                ${doc.name}
+                            </h3>
+                            <p class="text-sm font-bold text-emerald-700 mt-1">
+                                ${doc.designation}
+                            </p>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed line-clamp-2">
+                                ${doc.degrees}
+                            </p>
+                        </div>
+
+                        <!-- BMDC & Chamber Schedule Box -->
+                        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80 space-y-2 text-xs">
+                            <div class="flex items-center justify-between">
+                                <span class="text-slate-500 font-semibold">বিএমডিসি রেজিঃ নং:</span>
+                                <span class="font-extrabold text-slate-900 bg-white px-2.5 py-0.5 rounded-lg border border-slate-200">${doc.bmdc}</span>
+                            </div>
+                            <div class="flex items-start gap-2 pt-1 border-t border-slate-200/60">
+                                <i data-lucide="calendar" class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <span class="font-bold text-slate-800 block">${doc.days}</span>
+                                    <span class="text-emerald-800 font-semibold">${doc.hours}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Key Treated Symptoms Preview -->
+                        <div class="space-y-1.5">
+                            <span class="text-[11px] font-extrabold text-slate-500 uppercase tracking-wide block">যেসব সমস্যার চিকিৎসা দেন:</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${doc.services.slice(0, 3).map(srv => `
+                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-900 text-[11px] font-semibold border border-emerald-100">
+                                        ${srv}
+                                    </span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer Actions -->
+                    <div class="pt-5 mt-5 border-t border-slate-100 flex items-center gap-2.5">
+                        <button type="button" onclick="event.stopPropagation(); openDoctorProfile('${doc.slug}')" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-emerald-50 text-emerald-900 font-bold text-xs transition-colors cursor-pointer">
+                            বিস্তারিত প্রোফাইল ও রোগসমূহ
+                        </button>
+                        <button type="button" onclick="event.stopPropagation(); openBookingModal(${doc.id})" class="py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs shadow-sm transition-all cursor-pointer">
+                            সিরিয়াল নিন
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function setDeptFilter(dept) {
+            currentDept = dept;
+            document.querySelectorAll('.dept-btn').forEach(btn => {
+                if (btn.dataset.dept === dept) {
+                    btn.className = 'dept-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-400 text-slate-950 shadow-sm transition-all cursor-pointer';
+                } else {
+                    btn.className = 'dept-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-900/70 text-emerald-100 border border-emerald-800 hover:bg-emerald-800 transition-all cursor-pointer';
+                }
+            });
+            renderDoctors();
+        }
+
+        function filterDoctors() {
+            renderDoctors();
+        }
+
+        // DEDICATED SINGLE DOCTOR PROFILE PAGE VIEW
+        window.openDoctorProfile = function(slug) {
+            const doc = DOCTORS.find(d => d.slug === slug);
+            if (!doc) return;
+
+            document.getElementById('main-landing-content').classList.add('hidden');
+            const profilePage = document.getElementById('doctor-profile-page');
+            profilePage.classList.remove('hidden');
+
+            document.getElementById('profile-breadcrumb-name').textContent = doc.name;
+
+            const container = document.getElementById('doctor-profile-content');
+            container.innerHTML = `
+                <div class="grid lg:grid-cols-12 gap-8 items-start font-bengali">
+                    <!-- Left Column: Doctor Identity & Chamber Info -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-200/80 space-y-5">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-extrabold">
+                                    তালিকা নং: ${doc.serialNumber} • ${doc.department}
+                                </span>
+                                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-extrabold">
+                                    বিএমডিসি: ${doc.bmdc}
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-700 to-teal-700 text-white flex items-center justify-center shrink-0 shadow-md">
+                                    <i data-lucide="stethoscope" class="w-8 h-8"></i>
+                                </div>
+                                <div>
+                                    <h1 class="text-2xl font-extrabold text-slate-900 leading-tight">${doc.name}</h1>
+                                    <p class="text-sm font-bold text-emerald-700 mt-1">${doc.designation}</p>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2 text-sm">
+                                <p class="font-bold text-slate-800">${doc.degrees}</p>
+                                <p class="text-xs text-slate-600">${doc.hospital}</p>
+                            </div>
+
+                            <div class="space-y-3 pt-2 border-t border-slate-100 text-sm">
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="calendar-clock" class="w-5 h-5 text-emerald-700 shrink-0 mt-0.5"></i>
+                                    <div>
+                                        <span class="text-xs text-slate-500 block">রোগী দেখার দিন ও সময়:</span>
+                                        <strong class="text-slate-900 block">${doc.days}</strong>
+                                        <span class="text-emerald-800 font-bold">${doc.hours}</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="map-pin" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+                                    <div>
+                                        <span class="text-xs text-slate-500 block">চেম্বার ঠিকানা:</span>
+                                        <strong class="text-slate-900">${doc.room}, সেনবাগ, নোয়াখালী</strong>
+                                    </div>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <i data-lucide="phone-call" class="w-5 h-5 text-emerald-700 shrink-0 mt-0.5"></i>
+                                    <div>
+                                        <span class="text-xs text-slate-500 block">সিরিয়ালের জন্য হটলাইন:</span>
+                                        <a href="tel:+8801716618261" class="font-extrabold text-emerald-800 text-base">${doc.hotline}</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="openBookingModal(${doc.id})" class="w-full py-4 px-6 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-base shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+                                <span>এখনই সিরিয়াল বুক করুন</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Detailed Conditions & Symptoms Guide -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-200/80 space-y-6">
+                            <div>
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">চিকিৎসক পরিচিতি</span>
+                                <h2 class="text-xl font-extrabold text-slate-900 mt-1">ডাক্তার সম্পর্কে বিস্তারিত</h2>
+                                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mt-2">
+                                    ${doc.bio}
+                                </p>
+                            </div>
+
+                            <!-- Patient-Friendly Symptoms Section -->
+                            <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-5 sm:p-6 space-y-4">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0">
+                                        <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-lg font-extrabold text-emerald-950">যেসব রোগ ও সমস্যার চিকিৎসা দেওয়া হয়</h3>
+                                        <p class="text-xs text-emerald-800">নিচের যেকোনো লক্ষণ বা সমস্যা দেখা দিলে পরামর্শ নিতে পারেন:</p>
+                                    </div>
+                                </div>
+
+                                <ul class="space-y-3">
+                                    ${doc.symptoms.map(sym => `
+                                        <li class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-emerald-100 shadow-2xs">
+                                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                                            <span class="text-sm font-semibold text-slate-800 leading-relaxed">${sym}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+
+                            <!-- Core Services Tags -->
+                            <div class="space-y-3">
+                                <h3 class="text-base font-extrabold text-slate-900">বিশেষায়িত সেবাসমূহ:</h3>
+                                <div class="grid sm:grid-cols-2 gap-2.5">
+                                    ${doc.services.map(srv => `
+                                        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-sm font-bold text-slate-800">
+                                            <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+                                            <span>${srv}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            window.location.hash = `doctor/${slug}`;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.lucide) lucide.createIcons();
+        };
+
+        window.closeDoctorProfileView = function() {
+            const profilePage = document.getElementById('doctor-profile-page');
+            const landingContent = document.getElementById('main-landing-content');
+            if (profilePage) profilePage.classList.add('hidden');
+            if (landingContent) landingContent.classList.remove('hidden');
+            if (window.location.hash.startsWith('#doctor/')) {
+                history.replaceState(null, '', window.location.pathname);
+            }
+        };
+
+        // 3. DIAGNOSTIC TESTS & COST ESTIMATOR LOGIC
+        window.openTestsSection = function() {
+            closeDoctorProfileView();
+            const testsSection = document.getElementById('tests');
+            if (!testsSection) return;
+            testsSection.classList.remove('hidden');
+            renderTests();
+            if (window.lucide) lucide.createIcons();
+            testsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+
+        window.hideTestsSection = function() {
+            const testsSection = document.getElementById('tests');
+            if (testsSection) testsSection.classList.add('hidden');
+        };
+
+        function renderTests() {
+            const listEl = document.getElementById('tests-list');
+            if (!listEl) return;
+
+            const query = (document.getElementById('test-search')?.value || '').trim().toLowerCase();
+            const filtered = TESTS.filter(t => {
+                const matchCat = currentTestCat === 'All' || t.category === currentTestCat;
+                const matchQuery = !query || t.name.toLowerCase().includes(query) || t.prep.toLowerCase().includes(query);
+                return matchCat && matchQuery;
+            });
+
+            listEl.innerHTML = filtered.map(test => {
+                const isSelected = selectedTestIds.has(test.id);
+                return `
+                    <div onclick="toggleTest(${test.id})" class="p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 font-bengali ${isSelected ? 'bg-emerald-50/90 border-emerald-600 shadow-xs' : 'bg-white border-slate-200 hover:border-emerald-300'}">
+                        <div class="space-y-1">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">${test.category}</span>
+                            <h4 class="font-bold text-slate-900 text-sm leading-snug">${test.name}</h4>
+                            <p class="text-xs text-slate-500">${test.prep}</p>
+                        </div>
+                        <div class="text-right shrink-0 space-y-1.5">
+                            <div class="text-base font-extrabold text-slate-900">৳ ${test.price}</div>
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold ${isSelected ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-700'}">
+                                ${isSelected ? '✓ যুক্ত হয়েছে' : '+ যোগ করুন'}
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            updateEstimatorBag();
+        }
+
+        function setTestCategory(cat) {
+            currentTestCat = cat;
+            document.querySelectorAll('.test-cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'test-cat-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 text-white cursor-pointer';
+                } else {
+                    btn.className = 'test-cat-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer';
+                }
+            });
+            renderTests();
+        }
+
+        function filterTests() {
+            renderTests();
+        }
+
+        function toggleTest(id) {
+            if (selectedTestIds.has(id)) {
+                selectedTestIds.delete(id);
+            } else {
+                selectedTestIds.add(id);
+            }
+            renderTests();
+        }
+
+        function updateEstimatorBag() {
+            const container = document.getElementById('selected-tests-container');
+            const summary = document.getElementById('estimator-summary');
+            const countBadge = document.getElementById('selected-test-count');
+
+            const selected = TESTS.filter(t => selectedTestIds.has(t.id));
+            countBadge.textContent = `${selected.length} টি`;
+
+            if (selected.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-slate-400 text-sm">বাম পাশ থেকে পরীক্ষা যোগ করলে এখানে মোট হিসাব দেখাবে।</div>`;
+                summary.classList.add('hidden');
+                return;
+            }
+
+            let subtotal = 0;
+            container.innerHTML = selected.map(t => {
+                subtotal += t.price;
+                return `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs">
+                        <span class="font-semibold text-slate-800 line-clamp-1">${t.name}</span>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="font-bold text-slate-900">৳ ${t.price}</span>
+                            <button type="button" onclick="toggleTest(${t.id})" class="text-rose-500 hover:text-rose-700 font-bold px-1 cursor-pointer">&times;</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const discount = Math.round(subtotal * 0.10);
+            const total = subtotal - discount;
+
+            document.getElementById('subtotal-amount').textContent = `৳ ${subtotal}`;
+            document.getElementById('discount-amount').textContent = `- ৳ ${discount}`;
+            document.getElementById('total-amount').textContent = `৳ ${total}`;
+            summary.classList.remove('hidden');
+        }
+
+        // 4. BOOKING MODAL & PRINTABLE SLIP
+        function populateBookingSelect() {
+            const select = document.getElementById('booking-doctor-select');
+            if (!select) return;
+            select.innerHTML = DOCTORS.map(d => `<option value="${d.id}">${d.name} (${d.department})</option>`).join('');
+        }
+
+        window.openBookingModal = function(doctorId) {
+            populateBookingSelect();
+            const select = document.getElementById('booking-doctor-select');
+            if (doctorId) select.value = doctorId;
+            updateBookingDoctorPreview();
+
+            const dateInput = document.getElementById('booking-date');
+            if (dateInput && !dateInput.value) {
+                dateInput.value = new Date().toISOString().split('T')[0];
+            }
+
+            document.getElementById('booking-form').classList.remove('hidden');
+            document.getElementById('booking-slip-view').classList.add('hidden');
+
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        };
+
+        window.closeBookingModal = function() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        function updateBookingDoctorPreview() {
+            const id = Number(document.getElementById('booking-doctor-select').value);
+            const doc = DOCTORS.find(d => d.id === id) || DOCTORS[0];
+            document.getElementById('booking-doctor-info').innerHTML = `
+                <div class="font-bold text-emerald-950">${doc.name} • বিএমডিসি: ${doc.bmdc}</div>
+                <div class="text-emerald-800">${doc.days} | ${doc.hours}</div>
+            `;
+        }
+
+        function submitBooking(e) {
+            e.preventDefault();
+            const id = Number(document.getElementById('booking-doctor-select').value);
+            const doc = DOCTORS.find(d => d.id === id) || DOCTORS[0];
+            const name = document.getElementById('patient-name').value.trim();
+            const phone = document.getElementById('patient-phone').value.trim();
+            const age = document.getElementById('patient-age').value.trim();
+            const date = document.getElementById('booking-date').value;
+            const problem = document.getElementById('patient-problem').value.trim();
+
+            const randomSerial = Math.floor(101 + Math.random() * 89);
+            document.getElementById('slip-serial-no').textContent = `#SD-${randomSerial}`;
+            document.getElementById('slip-date').textContent = date;
+            document.getElementById('slip-doctor').textContent = doc.name;
+            document.getElementById('slip-schedule').textContent = `${doc.days} (${doc.hours})`;
+            document.getElementById('slip-patient').textContent = name;
+            document.getElementById('slip-contact').textContent = `${age} বছর • ${phone}`;
+
+            if (problem) {
+                document.getElementById('slip-problem-row').classList.remove('hidden');
+                document.getElementById('slip-problem').textContent = problem;
+            } else {
+                document.getElementById('slip-problem-row').classList.add('hidden');
+            }
+
+            document.getElementById('booking-form').classList.add('hidden');
+            document.getElementById('booking-slip-view').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+            showToast('আপনার ডাক্তার সিরিয়াল সফলভাবে নিশ্চিত হয়েছে!');
+        }
+
+        // 5. REPORT, HOME COLLECTION & DIABETOLOGIST MODALS
+        window.openReportModal = function() {
+            const modal = document.getElementById('report-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        };
+
+        window.closeReportModal = function() {
+            const modal = document.getElementById('report-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        function lookupReport(e) {
+            e.preventDefault();
+            showToast('ইনভয়েস নম্বর অনুযায়ী ল্যাব রিপোর্ট লোড করা হয়েছে।');
+        }
+
+        window.openHomeCollectionModal = function(fromBag = false) {
+            const textarea = document.getElementById('home-collection-tests');
+            if (fromBag && textarea) {
+                const selected = TESTS.filter(t => selectedTestIds.has(t.id)).map(t => t.name);
+                textarea.value = selected.join(', ');
+            }
+            const modal = document.getElementById('home-collection-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        };
+
+        window.closeHomeCollectionModal = function() {
+            const modal = document.getElementById('home-collection-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        function submitHomeCollection(e) {
+            e.preventDefault();
+            closeHomeCollectionModal();
+            showToast('আপনার হোম স্যাম্পল কালেকশন অনুরোধ গৃহীত হয়েছে। আমাদের প্রতিনিধি শীঘ্রই কল করবেন।');
+        }
+
+        function bookPackage(pkgName) {
+            openHomeCollectionModal(false);
+            const textarea = document.getElementById('home-collection-tests');
+            if (textarea) textarea.value = `হেলথ প্যাকেজ: ${pkgName}`;
+        }
+
+        window.openDiabetologistModal = function() {
+            const modal = document.getElementById('diabetologist-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        };
+
+        window.closeDiabetologistModal = function() {
+            const modal = document.getElementById('diabetologist-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        // 6. PATIENT FEEDBACK FORM HANDLER (SENDS VIA MAILTO & SHOWS CONFIRMATION)
+        window.handleFeedbackSubmit = function(e) {
+            e.preventDefault();
+            const name = document.getElementById('feedback-name').value.trim();
+            const service = document.getElementById('feedback-service').value;
+            const comment = document.getElementById('feedback-comment').value.trim();
+
+            const confirmBox = document.getElementById('feedback-confirmation-box');
+            const summaryEl = document.getElementById('feedback-confirmation-summary');
+            if (summaryEl) {
+                summaryEl.innerHTML = `<strong>নাম:</strong> ${name} • <strong>গৃহীত সেবা:</strong> ${service}<br><strong>মন্তব্য:</strong> "${comment}"<br><span class="text-xs text-emerald-700 font-bold mt-1 inline-block">আপনার মতামত ইমেইল (surokkha.dc.info@gmail.com) আকারে পাঠানোর জন্য প্রস্তুত করা হয়েছে।</span>`;
+            }
+            if (confirmBox) confirmBox.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+
+            const subject = encodeURIComponent(`Patient Feedback - ${service} (${name})`);
+            const body = encodeURIComponent(
+                `রোগীর নাম: ${name}\nগৃহীত সেবা: ${service}\nমতামত:\n${comment}\n\n--\nসুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার (সেনবাগ, নোয়াখালী)`
+            );
+            window.location.href = `mailto:surokkha.dc.info@gmail.com?subject=${subject}&body=${body}`;
+
+            showToast('আপনার মতামত আমাদের জন্য খুবই গুরুত্বপূর্ণ! ধন্যবাদ।');
+            e.target.reset();
+        };
+
+        // TOAST HELPER
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 4000);
+        }
+
+        // INITIALIZE ON LOAD
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDoctors();
+            if (window.lucide) lucide.createIcons();
+
+            // Intercept nav/hash links pointing to #tests so they reveal and scroll to #tests
+            document.querySelectorAll('a[href="#tests"]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    openTestsSection();
+                });
+            });
+
+            if (window.location.hash === '#tests') {
+                openTestsSection();
+            } else if (window.location.hash.startsWith('#doctor/')) {
+                const slug = window.location.hash.replace('#doctor/', '');
+                openDoctorProfile(slug);
+            }
+        });
+    </script>
+</body>
+</html>
