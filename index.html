@@ -51,6 +51,10 @@
             margin: 10mm;
         }
         @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
             body.printing-report > *:not(#report-modal) {
                 display: none !important;
             }
@@ -75,6 +79,7 @@
             }
             #booking-modal > div > div:first-child,
             #report-modal > div > div:first-child,
+            #report-search-form,
             #booking-form,
             #slip-mail-status,
             #rep-verify-box,
@@ -85,6 +90,8 @@
             #report-result-card {
                 display: block !important;
                 padding: 0 !important;
+                border: none !important;
+                background: transparent !important;
             }
             #printable-area,
             #printable-report-area {
@@ -884,7 +891,7 @@
 
             <div class="p-6 space-y-5">
                 <!-- Step 1: Search by Unique SD Code -->
-                <form onsubmit="lookupReport(event)" class="space-y-3">
+                <form id="report-search-form" onsubmit="lookupReport(event)" class="space-y-3 no-print">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">ইউনিক রিপোর্ট কোড (যেমন: SD02 বা SD01) *</label>
                         <div class="flex gap-2">
@@ -896,59 +903,77 @@
                     </div>
                 </form>
 
-                <div id="report-not-found" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold text-center">
+                <div id="report-not-found" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold text-center no-print">
                     দুঃখিত! এই কোডে কোনো রিপোর্ট পাওয়া যায়নি। সঠিক কোড (যেমন: SD01, SD02) লিখে আবার চেষ্টা করুন।
                 </div>
 
                 <!-- Step 2: Summary Preview + Phone Verification -->
                 <div id="report-result-card" class="hidden border border-slate-200 rounded-2xl p-4 bg-slate-50 space-y-4">
-                    <div id="printable-report-area" class="space-y-4 bg-white p-4 rounded-xl border border-slate-200">
-                        <div class="hidden print:block text-center border-b-2 border-emerald-800 pb-3 mb-3">
-                            <h3 class="text-lg font-extrabold text-emerald-950">সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার</h3>
-                            <p class="text-xs text-slate-600">কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী • হটলাইন: ০১৭১৬-৬১৮২৬১</p>
-                        </div>
-
-                        <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
-                            <div>
-                                <span class="text-[11px] font-bold text-emerald-700 uppercase">রিপোর্ট প্রস্তুত রয়েছে • কোড: <span id="rep-code-badge">SD02</span></span>
-                                <h4 id="rep-patient-name" class="font-extrabold text-slate-900 text-base mt-0.5">মোঃ আরিফুল ইসলাম (বয়স: ৩৮)</h4>
-                                <p id="rep-meta-info" class="text-xs text-slate-500">তারিখ: ১৩-১২-২০২৬ • Ref: ডাঃ দেবাংশু ভৌমিক মিঠুন</p>
-                            </div>
-                            <span id="rep-lock-badge" class="no-print px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold flex items-center gap-1">
-                                <i data-lucide="lock" class="w-3 h-3"></i> যাচাই বাকি
+                    <div id="printable-report-area" class="overflow-hidden bg-white rounded-2xl border-2 border-emerald-900">
+                        <!-- Stylish Website-Matching Header for Print & Report View -->
+                        <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-950 text-white px-5 py-4 text-center border-b-2 border-amber-400">
+                            <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold mb-1">
+                                ডিজিটাল ডায়াগনস্টিক ল্যাব রিপোর্ট
                             </span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">
+                                সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার
+                            </h3>
+                            <p class="text-[11px] sm:text-xs text-emerald-200 mt-0.5 font-semibold">
+                                কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী • হটলাইন: ০১৭১৬-৬১৮২৬১
+                            </p>
                         </div>
 
-                        <!-- Test Names Summary (Shown before verification, results hidden until verified) -->
-                        <div class="space-y-1.5">
-                            <span class="text-[11px] font-bold text-slate-600 block">সম্পন্নকৃত পরীক্ষাসমূহের সারসংক্ষেপ:</span>
-                            <div id="rep-tests-summary" class="space-y-1.5 text-xs"></div>
+                        <div class="p-4 space-y-4">
+                            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                                <div>
+                                    <span class="text-[11px] font-bold text-emerald-700 uppercase">রিপোর্ট কোড: <span id="rep-code-badge">SD02</span></span>
+                                    <h4 id="rep-patient-name" class="font-extrabold text-slate-900 text-base mt-0.5">মোঃ আরিফুল ইসলাম (বয়স: ৩৮)</h4>
+                                    <p id="rep-meta-info" class="text-xs text-slate-600">তারিখ: ১৩-১২-২০২৬ • Ref: ডাঃ দেবাংশু ভৌমিক মিঠুন</p>
+                                </div>
+                                <span id="rep-lock-badge" class="no-print px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold flex items-center gap-1">
+                                    <i data-lucide="lock" class="w-3 h-3"></i> যাচাই বাকি
+                                </span>
+                            </div>
+
+                            <!-- Color Legend -->
+                            <div id="rep-color-legend" class="hidden flex flex-wrap items-center justify-between gap-2 text-[11px] bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
+                                <span class="text-emerald-700 font-normal">● Normal (স্বাভাবিক)</span>
+                                <span class="text-orange-600 font-extrabold">● Moderate (মাঝারি)</span>
+                                <span class="text-red-700 font-extrabold">● High / Low (বেশি / কম)</span>
+                            </div>
+
+                            <!-- Test Names Summary & Color-Coded Results -->
+                            <div class="space-y-1.5">
+                                <span class="text-[11px] font-bold text-slate-600 block">পরীক্ষাসমূহ ও ফলাফল:</span>
+                                <div id="rep-tests-summary" class="space-y-1.5 text-xs"></div>
+                            </div>
+
+                            <div class="hidden print:block rounded-xl bg-amber-50 border border-amber-300 p-2.5 text-center text-[11px] font-bold text-emerald-950">
+                                সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টারের ওপর আস্থা রাখার জন্য আপনাকে আন্তরিক ধন্যবাদ।
+                            </div>
                         </div>
                     </div>
 
                     <!-- Phone Verification Box -->
-                    <div id="rep-verify-box" class="p-3.5 rounded-xl bg-amber-50/90 border border-amber-300 space-y-2.5">
+                    <div id="rep-verify-box" class="p-3.5 rounded-xl bg-amber-50/90 border border-amber-300 space-y-2.5 no-print">
                         <label for="rep-verify-phone" class="block text-xs font-extrabold text-slate-900">
-                            রিপোর্ট দেখতে ও PDF ডাউনলোড করতে এন্ট্রিকৃত মোবাইল নম্বর দিন:
+                            রিপোর্ট দেখতে বা ডাউনলোড করতে নিবন্ধিত মোবাইল নম্বর দিন *
                         </label>
                         <div class="flex gap-2">
-                            <input type="text" id="rep-verify-phone" placeholder="যেমন: 200 বা 017XXXXXXXX" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                            <button type="button" onclick="verifyAndUnlockReport()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs cursor-pointer shrink-0">
+                            <input type="text" id="rep-verify-phone" placeholder="যেমন: 200 বা 017XXXXXXXX" class="flex-1 px-3 py-2 rounded-xl border border-amber-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            <button type="button" onclick="verifyAndUnlockReport()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs sm:text-sm cursor-pointer shrink-0">
                                 যাচাই করুন
                             </button>
                         </div>
                         <p id="rep-verify-error" class="hidden text-xs font-extrabold text-rose-700">
-                            ❌ ভুল মোবাইল নম্বর! সিরিয়াল বা এন্ট্রির সময় দেওয়া সঠিক নম্বরটি দিন।
+                            × ভুল নম্বর! আপনার দেওয়া মোবাইল নম্বরটি এই রিপোর্টের সাথে মিলছে না।
                         </p>
                     </div>
 
-                    <!-- Unlocked Download Button (Shown only after phone matches) -->
-                    <div id="rep-download-box" class="hidden space-y-2.5 pt-1 no-print">
-                        <div class="p-2.5 rounded-xl bg-emerald-100/80 border border-emerald-300 text-emerald-950 text-xs font-bold text-center">
-                            ✓ মোবাইল নম্বর যাচাই সফল হয়েছে! এখন সরাসরি PDF ডাউনলোড বা প্রিন্ট করতে পারবেন।
-                        </div>
-                        <div class="flex gap-2">
-                            <button type="button" onclick="printVerifiedReport()" class="flex-1 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md cursor-pointer">
+                    <!-- Unlocked Download & Print Box -->
+                    <div id="rep-download-box" class="hidden space-y-2.5 no-print">
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="printVerifiedReport()" class="flex-1 py-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md cursor-pointer">
                                 <i data-lucide="printer" class="w-4 h-4"></i>
                                 <span>প্রিন্ট / Save PDF</span>
                             </button>
@@ -1007,6 +1032,45 @@
     </div>
 
     <!-- =====================================================================
+         MODAL 4: ADMIN SERIAL & REPORT MAINTAIN PANEL
+    ====================================================================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8 font-bengali">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <span class="text-xs text-amber-300 font-bold">অ্যাডমিন কন্ট্রোল</span>
+                    <h3 class="text-lg font-extrabold">ডাক্তার সিরিয়াল ও রিপোর্ট মেইনটেইন প্যানেল</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="admin-logout-btn" type="button" onclick="adminLogout()" class="hidden px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer">লগআউট</button>
+                    <button type="button" onclick="closeAdminModal()" class="p-2 rounded-xl hover:bg-white/10 text-white cursor-pointer">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="admin-login" class="p-6 space-y-4">
+                <p class="text-sm text-slate-600">সিরিয়াল ও রিপোর্ট তালিকা দেখতে অ্যাডমিন পাসওয়ার্ড দিন।</p>
+                <p id="admin-conn" class="text-xs font-bold text-slate-500"></p>
+                <form onsubmit="adminLogin(event)" class="space-y-3">
+                    <div>
+                        <label for="admin-password" class="text-xs font-bold text-slate-700 block mb-1">পাসওয়ার্ড</label>
+                        <input type="password" id="admin-password" required autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                    </div>
+                    <p id="admin-login-error" class="hidden text-xs font-bold text-rose-700"></p>
+                    <button id="admin-login-btn" type="submit" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer disabled:opacity-60">প্রবেশ করুন</button>
+                </form>
+            </div>
+
+            <div id="admin-panel" class="hidden p-6 space-y-5">
+                <div id="admin-mode-note" class="hidden px-4 py-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">ডেমো মোড: Firebase সংযুক্ত নয়, তাই সিরিয়াল শুধু এই ব্রাউজারে সংরক্ষিত হচ্ছে।</div>
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div>
+                        <label class="text-xs font-bold text-slate-600 block mb-1">ডাক্তার অনুযায়ী সিরিয়াল ফিল্টার করুন:</label>
+                        <select id="admin-doctor-filter" onchange="renderAdminSerials()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900">
+                            <option value="all">সব বিশেষজ্ঞ ডাক্তার</option>
+                        </select>
+                    </div>
                     <div class="flex items-center gap-3 text-xs font-extrabold" id="admin-serial-stats"></div>
                 </div>
 
@@ -1034,8 +1098,8 @@
                             <input type="text" id="adm-rep-doctor" required value="ডাঃ দেবাংশু ভৌমিক মিঠুন" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
                         </div>
                         <div class="sm:col-span-2">
-                            <label class="font-bold text-slate-700 block mb-1">টেস্ট ও ফলাফল (প্রতি লাইনে: টেস্টের নাম | ফলাফল | স্বাভাবিক মাত্রা) *</label>
-                            <textarea id="adm-rep-tests" rows="2" required placeholder="HbA1c | 6.2% | 4.0 - 5.6%&#10;Fasting Blood Glucose | 5.6 mmol/L | 3.9 - 6.1 mmol/L" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"></textarea>
+                            <label class="font-bold text-slate-700 block mb-1">টেস্ট ও ফলাফল (প্রতি লাইনে: টেস্টের নাম | ফলাফল | স্বাভাবিক মাত্রা | অবস্থা: Normal / Moderate / High / Low) *</label>
+                            <textarea id="adm-rep-tests" rows="3" required placeholder="HbA1c | 6.2% | 4.0 - 5.6% | Moderate&#10;Fasting Blood Glucose | 5.6 mmol/L | 3.9 - 6.1 mmol/L | Normal&#10;Random Blood Sugar | 13.5 mmol/L | < 7.8 mmol/L | High" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"></textarea>
                         </div>
                         <div class="sm:col-span-2">
                             <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold cursor-pointer">
@@ -1171,8 +1235,8 @@
                 date: "১৩-১২-২০২৬",
                 doctor: "ডাঃ দেবাংশু ভৌমিক মিঠুন",
                 tests: [
-                    { name: "HbA1c (Glycated Hemoglobin)", val: "6.4% (Controlled)", ref: "4.0 - 5.6%" },
-                    { name: "Fasting Blood Glucose", val: "5.8 mmol/L", ref: "3.9 - 6.1 mmol/L" }
+                    { name: "HbA1c (Glycated Hemoglobin)", val: "6.4%", ref: "4.0 - 5.6%", status: "Moderate" },
+                    { name: "Fasting Blood Glucose", val: "5.8 mmol/L", ref: "3.9 - 6.1 mmol/L", status: "Normal" }
                 ]
             },
             "SD02": {
@@ -1182,9 +1246,9 @@
                 date: "১৩-১২-২০২৬",
                 doctor: "ডাঃ দেবাংশু ভৌমিক মিঠুন",
                 tests: [
-                    { name: "Complete Blood Count (CBC - Hb)", val: "13.6 g/dL", ref: "13.0 - 17.0 g/dL" },
-                    { name: "Serum Creatinine (Kidney)", val: "0.95 mg/dL", ref: "0.70 - 1.30 mg/dL" },
-                    { name: "Random Blood Sugar (RBS)", val: "6.2 mmol/L", ref: "< 7.8 mmol/L" }
+                    { name: "Complete Blood Count (CBC - Hb)", val: "13.6 g/dL", ref: "13.0 - 17.0 g/dL", status: "Normal" },
+                    { name: "Serum Creatinine (Kidney)", val: "1.55 mg/dL", ref: "0.70 - 1.30 mg/dL", status: "Moderate" },
+                    { name: "Random Blood Sugar (RBS)", val: "12.4 mmol/L", ref: "< 7.8 mmol/L", status: "High" }
                 ]
             }
         };
@@ -1645,6 +1709,48 @@
             setTimeout(() => document.body.classList.remove('printing-report'), 500);
         }
 
+        async function renderHtmlToPdfMobileSafe(htmlContent, widthPx, filename, jsPdfFormat = 'a4') {
+            const overlay = document.createElement('div');
+            overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.85);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow:auto;padding:16px;';
+
+            const badge = document.createElement('div');
+            badge.style.cssText = 'background:#065f46;color:#fff;padding:8px 16px;border-radius:999px;font-family:"Noto Sans Bengali",sans-serif;font-size:13px;font-weight:700;margin-bottom:12px;';
+            badge.textContent = 'PDF ফাইল তৈরি হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...';
+            overlay.appendChild(badge);
+
+            const sheet = document.createElement('div');
+            sheet.style.cssText = `width:${widthPx}px;background:#ffffff;padding:14px;box-sizing:border-box;font-family:"Noto Sans Bengali","Plus Jakarta Sans",sans-serif;letter-spacing:normal;border-radius:12px;`;
+            sheet.innerHTML = htmlContent;
+            sheet.querySelectorAll('*').forEach(el => {
+                el.style.letterSpacing = 'normal';
+            });
+            overlay.appendChild(sheet);
+            document.body.appendChild(overlay);
+
+            try {
+                if (document.fonts && document.fonts.ready) await document.fonts.ready;
+                await new Promise(r => setTimeout(r, 350));
+
+                await html2pdf().set({
+                    margin: [6, 6, 6, 6],
+                    filename: filename,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: {
+                        scale: 2,
+                        useCORS: true,
+                        backgroundColor: '#ffffff',
+                        scrollX: 0,
+                        scrollY: 0,
+                        logging: false
+                    },
+                    jsPDF: { unit: 'mm', format: jsPdfFormat, orientation: 'portrait' }
+                }).from(sheet).save();
+                return true;
+            } finally {
+                if (overlay.parentNode) document.body.removeChild(overlay);
+            }
+        }
+
         async function downloadSlipCopy(showMsg = true) {
             if (!lastGeneratedSlip) return;
             const s = lastGeneratedSlip;
@@ -1652,65 +1758,15 @@
             const filename = `Surokkha-Serial-${s.token.replace('#', '')}.pdf`;
 
             if (typeof html2pdf !== 'undefined' && slipElement) {
-                const wrapper = document.createElement('div');
-                wrapper.style.position = 'fixed';
-                wrapper.style.left = '0';
-                wrapper.style.top = '0';
-                wrapper.style.width = '480px';
-                wrapper.style.padding = '12px';
-                wrapper.style.backgroundColor = '#ffffff';
-                wrapper.style.zIndex = '-9999';
-                wrapper.style.pointerEvents = 'none';
-                wrapper.style.fontFamily = "'Noto Sans Bengali', sans-serif";
-                wrapper.style.letterSpacing = 'normal';
-
-                const clone = slipElement.cloneNode(true);
-                clone.style.width = '100%';
-                clone.style.margin = '0';
-                clone.querySelectorAll('*').forEach(el => {
-                    el.style.letterSpacing = 'normal';
-                    el.style.fontFamily = "'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif";
-                });
-                wrapper.appendChild(clone);
-                document.body.appendChild(wrapper);
-
                 try {
-                    if (document.fonts && document.fonts.ready) {
-                        await document.fonts.ready;
-                    }
-                    await new Promise(r => setTimeout(r, 200));
-
-                    const opt = {
-                        margin: [6, 6, 6, 6],
-                        filename: filename,
-                        image: { type: 'jpeg', quality: 0.98 },
-                        html2canvas: {
-                            scale: 2,
-                            useCORS: true,
-                            backgroundColor: '#ffffff',
-                            scrollX: 0,
-                            scrollY: 0,
-                            width: 480,
-                            windowWidth: 800,
-                            logging: false
-                        },
-                        jsPDF: {
-                            unit: 'mm',
-                            format: 'a5',
-                            orientation: 'portrait'
-                        }
-                    };
-                    await html2pdf().set(opt).from(wrapper).save();
-                    document.body.removeChild(wrapper);
-                    if (showMsg) showToast("সুন্দর ডিজাইনের PDF সিরিয়াল স্লিপ ডাউনলোড হয়েছে।");
+                    const ok = await renderHtmlToPdfMobileSafe(slipElement.outerHTML, 460, filename, 'a5');
+                    if (ok && showMsg) showToast("সুন্দর ডিজাইনের PDF সিরিয়াল স্লিপ ডাউনলোড হয়েছে।");
                     return;
                 } catch (err) {
-                    if (wrapper.parentNode) document.body.removeChild(wrapper);
                     console.warn("PDF generation fallback to print:", err);
                 }
             }
 
-            // Fallback to native browser Print-to-PDF (now strictly 1 page)
             window.print();
             if (showMsg) showToast("প্রিন্ট বা Save as PDF অপশন থেকে ১ পেইজের স্লিপটি সেইভ করুন।");
         }
@@ -1838,6 +1894,7 @@
             }
         };
 
+        // REPORT MODAL (INDEXED SD CODE + PHONE VERIFICATION)
         window.openReportModal = function() {
             const modal = document.getElementById('report-modal');
             modal.classList.remove('hidden'); modal.classList.add('flex');
@@ -1850,7 +1907,68 @@
         };
 
         function normalizeReportCode(raw) {
-            return String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+            const cleaned = String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+            if (!cleaned) return '';
+            return cleaned.startsWith('SD') ? cleaned : `SD${cleaned}`;
+        }
+
+        function classifyTestStatus(test) {
+            const explicit = String(test.status || '').trim().toLowerCase();
+            if (explicit === 'high' || explicit === 'low') return explicit === 'low' ? 'Low' : 'High';
+            if (explicit === 'moderate' || explicit === 'borderline') return 'Moderate';
+            if (explicit === 'normal') return 'Normal';
+
+            // Auto-detect from numeric value and reference range if status wasn't explicitly set
+            const valNum = parseFloat(String(test.val || '').replace(/[^0-9.\-]/g, ''));
+            const refStr = String(test.ref || '');
+            if (!isNaN(valNum)) {
+                const rangeMatch = refStr.match(/([0-9.]+)\s*[-–]\s*([0-9.]+)/);
+                if (rangeMatch) {
+                    const min = parseFloat(rangeMatch[1]);
+                    const max = parseFloat(rangeMatch[2]);
+                    const span = max - min || max * 0.2;
+                    if (valNum < min) return valNum < min - span * 0.25 ? 'Low' : 'Moderate';
+                    if (valNum > max) return valNum > max + span * 0.25 ? 'High' : 'Moderate';
+                    return 'Normal';
+                }
+                const ltMatch = refStr.match(/<\s*([0-9.]+)/);
+                if (ltMatch) {
+                    const max = parseFloat(ltMatch[1]);
+                    if (valNum > max * 1.25) return 'High';
+                    if (valNum >= max) return 'Moderate';
+                    return 'Normal';
+                }
+            }
+            return 'Normal';
+        }
+
+        function getResultStyleInfo(test) {
+            const level = classifyTestStatus(test);
+            if (level === 'High' || level === 'Low') {
+                return {
+                    level,
+                    label: level,
+                    colorHex: '#b91c1c', // Deep Red
+                    fontWeight: '800',
+                    tailwindClass: 'text-red-700 font-extrabold'
+                };
+            }
+            if (level === 'Moderate') {
+                return {
+                    level,
+                    label: 'Moderate',
+                    colorHex: '#ea580c', // Soft Red / Orange-Red
+                    fontWeight: '800',
+                    tailwindClass: 'text-orange-600 font-extrabold'
+                };
+            }
+            return {
+                level: 'Normal',
+                label: 'Normal',
+                colorHex: '#047857', // Green
+                fontWeight: '400',
+                tailwindClass: 'text-emerald-700 font-normal'
+            };
         }
 
         function lookupReport(e) {
@@ -1876,8 +1994,9 @@
             document.getElementById('rep-code-badge').textContent = found.code;
             document.getElementById('rep-patient-name').textContent = found.patient;
             document.getElementById('rep-meta-info').textContent = `তারিখ: ${found.date} • Ref: ${found.doctor}`;
-            document.getElementById('rep-lock-badge').className = 'px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold flex items-center gap-1';
+            document.getElementById('rep-lock-badge').className = 'no-print px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold flex items-center gap-1';
             document.getElementById('rep-lock-badge').innerHTML = '<i data-lucide="lock" class="w-3 h-3"></i> যাচাই বাকি';
+            document.getElementById('rep-color-legend').classList.add('hidden');
 
             // Show test names summary before verification, hide exact values until phone is verified
             document.getElementById('rep-tests-summary').innerHTML = found.tests.map((t, idx) => `
@@ -1901,7 +2020,6 @@
             const expected = String(activeReportRecord.phone || '').trim().replace(/\s+/g, '');
             const errEl = document.getElementById('rep-verify-error');
 
-            // Allow exact match or last-digits match if full BD number stored
             const isMatch = entered !== '' && (entered === expected || (expected.length >= 11 && expected.endsWith(entered) && entered.length >= 3));
 
             if (!isMatch) {
@@ -1913,19 +2031,26 @@
             errEl.classList.add('hidden');
             isReportVerified = true;
 
-            document.getElementById('rep-lock-badge').className = 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center gap-1';
+            document.getElementById('rep-lock-badge').className = 'no-print px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center gap-1';
             document.getElementById('rep-lock-badge').innerHTML = '<i data-lucide="unlock" class="w-3 h-3"></i> যাচাইকৃত';
+            document.getElementById('rep-color-legend').classList.remove('hidden');
 
-            // Reveal actual test results after verification
-            document.getElementById('rep-tests-summary').innerHTML = activeReportRecord.tests.map(t => `
-                <div class="flex justify-between items-center p-2 rounded-lg bg-white border border-emerald-200">
-                    <div>
-                        <span class="font-bold text-slate-800 block">${esc(t.name)}</span>
-                        <span class="text-[10px] text-slate-500">Ref Range: ${esc(t.ref || 'Normal')}</span>
+            // Reveal actual test results with Green (Normal), Soft Red + Bold (Moderate), Deep Red + Bold (High/Low)
+            document.getElementById('rep-tests-summary').innerHTML = activeReportRecord.tests.map(t => {
+                const st = getResultStyleInfo(t);
+                return `
+                    <div class="flex justify-between items-center p-2.5 rounded-lg bg-white border border-slate-200">
+                        <div>
+                            <span class="font-bold text-slate-800 block">${esc(t.name)}</span>
+                            <span class="text-[10px] text-slate-500">Ref Range: ${esc(t.ref || 'Normal')}</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="${st.tailwindClass} text-sm block">${esc(t.val)}</span>
+                            <span class="${st.tailwindClass} text-[10px]">(${st.label})</span>
+                        </div>
                     </div>
-                    <span class="font-extrabold text-emerald-800">${esc(t.val)}</span>
-                </div>
-            `).join('');
+                `;
+            }).join('');
 
             document.getElementById('rep-verify-box').classList.add('hidden');
             document.getElementById('rep-download-box').classList.remove('hidden');
@@ -1936,27 +2061,15 @@
         async function downloadVerifiedReportPDF() {
             if (!activeReportRecord || !isReportVerified) return;
             const r = activeReportRecord;
-            const wrapper = document.createElement('div');
-            wrapper.style.position = 'fixed';
-            wrapper.style.left = '0';
-            wrapper.style.top = '0';
-            wrapper.style.width = '680px';
-            wrapper.style.padding = '16px';
-            wrapper.style.backgroundColor = '#ffffff';
-            wrapper.style.zIndex = '-9999';
-            wrapper.style.pointerEvents = 'none';
-            wrapper.style.fontFamily = "'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif";
-            wrapper.style.letterSpacing = 'normal';
-
-            wrapper.innerHTML = `
-                <div style="border: 2px solid #065f46; border-radius: 14px; overflow: hidden; background: #fff; font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif; letter-spacing: normal; width: 100%; box-sizing: border-box;">
-                    <div style="background: #064e3b; color: #fff; padding: 18px 24px; text-align: center; border-bottom: 3px solid #fbbf24;">
-                        <div style="font-size: 12px; font-weight: 700; color: #fde68a; letter-spacing: normal;">ডিজিটাল ডায়াগনস্টিক ল্যাব রিপোর্ট</div>
-                        <div style="font-size: 22px; font-weight: 800; margin-top: 4px; letter-spacing: normal;">সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার</div>
+            const reportHtml = `
+                <div style="border: 2px solid #064e3b; border-radius: 14px; overflow: hidden; background: #fff; font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif; letter-spacing: normal; width: 100%; box-sizing: border-box;">
+                    <div style="background: #064e3b; color: #fff; padding: 18px 22px; text-align: center; border-bottom: 3px solid #fbbf24;">
+                        <div style="display:inline-block; background:#fbbf24; color:#0f172a; padding:2px 10px; border-radius:999px; font-size: 11px; font-weight: 800; letter-spacing: normal;">ডিজিটাল ডায়াগনস্টিক ল্যাব রিপোর্ট</div>
+                        <div style="font-size: 22px; font-weight: 800; margin-top: 6px; letter-spacing: normal; color:#ffffff;">সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার</div>
                         <div style="font-size: 12px; color: #d1fae5; margin-top: 4px; letter-spacing: normal;">কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী • হটলাইন: ০১৭১৬-৬১৮২৬১</div>
                     </div>
-                    <div style="padding: 20px 24px;">
-                        <div style="display: flex; justify-content: space-between; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 16px; font-size: 13px; margin-bottom: 16px; line-height: 1.6;">
+                    <div style="padding: 18px 22px;">
+                        <div style="display: flex; justify-content: space-between; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 16px; font-size: 13px; margin-bottom: 14px; line-height: 1.6;">
                             <div>
                                 <div><strong>রিপোর্ট কোড:</strong> ${esc(r.code)}</div>
                                 <div><strong>রোগীর নাম:</strong> ${esc(r.patient)}</div>
@@ -1966,7 +2079,12 @@
                                 <div><strong>রেফার্ড বাই:</strong> ${esc(r.doctor)}</div>
                             </div>
                         </div>
-                        <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 18px;">
+                        <div style="display:flex; justify-content:space-between; font-size:11px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:6px 12px; margin-bottom:12px;">
+                            <span style="color:#047857; font-weight:400;">● Normal (স্বাভাবিক)</span>
+                            <span style="color:#ea580c; font-weight:800;">● Moderate (মাঝারি)</span>
+                            <span style="color:#b91c1c; font-weight:800;">● High / Low (বেশি / কম)</span>
+                        </div>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px;">
                             <thead>
                                 <tr style="background: #ecfdf5; color: #064e3b; text-align: left;">
                                     <th style="padding: 10px 12px; border: 1px solid #a7f3d0;">পরীক্ষার নাম (Investigation)</th>
@@ -1975,13 +2093,16 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                ${r.tests.map(t => `
-                                    <tr>
-                                        <td style="padding: 10px 12px; border: 1px solid #e2e8f0; font-weight: 700;">${esc(t.name)}</td>
-                                        <td style="padding: 10px 12px; border: 1px solid #e2e8f0; font-weight: 800; color: #065f46;">${esc(t.val)}</td>
-                                        <td style="padding: 10px 12px; border: 1px solid #e2e8f0; color: #475569;">${esc(t.ref || 'Normal')}</td>
-                                    </tr>
-                                `).join('')}
+                                ${r.tests.map(t => {
+                                    const st = getResultStyleInfo(t);
+                                    return `
+                                        <tr>
+                                            <td style="padding: 10px 12px; border: 1px solid #e2e8f0; font-weight: 700; color:#0f172a;">${esc(t.name)}</td>
+                                            <td style="padding: 10px 12px; border: 1px solid #e2e8f0; font-weight: ${st.fontWeight}; color: ${st.colorHex};">${esc(t.val)} (${st.label})</td>
+                                            <td style="padding: 10px 12px; border: 1px solid #e2e8f0; color: #475569;">${esc(t.ref || 'Normal')}</td>
+                                        </tr>
+                                    `;
+                                }).join('')}
                             </tbody>
                         </table>
                         <div style="background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px; padding: 12px 14px; text-align: center; font-size: 12px; color: #064e3b; font-weight: 700;">
@@ -1990,29 +2111,13 @@
                     </div>
                 </div>
             `;
-            document.body.appendChild(wrapper);
 
             try {
-                if (document.fonts && document.fonts.ready) await document.fonts.ready;
-                await new Promise(res => setTimeout(res, 200));
-                await html2pdf().set({
-                    margin: [8, 8, 8, 8],
-                    filename: `Surokkha-Lab-Report-${r.code}.pdf`,
-                    image: { type: 'jpeg', quality: 0.98 },
-                    html2canvas: {
-                        scale: 2,
-                        backgroundColor: '#ffffff',
-                        scrollX: 0,
-                        scrollY: 0,
-                        width: 680,
-                        windowWidth: 1024,
-                        logging: false
-                    },
-                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-                }).from(wrapper).save();
-                showToast(`রিপোর্ট ${r.code} সরাসরি PDF আকারে ডাউনলোড হয়েছে।`);
-            } finally {
-                if (wrapper.parentNode) document.body.removeChild(wrapper);
+                await renderHtmlToPdfMobileSafe(reportHtml, 640, `Surokkha-Lab-Report-${r.code}.pdf`, 'a4');
+                showToast(`রিপোর্ট ${r.code} সরাসরি রঙিন PDF আকারে ডাউনলোড হয়েছে।`);
+            } catch (err) {
+                console.warn("Direct PDF fallback to print:", err);
+                printVerifiedReport();
             }
         }
 
@@ -2024,8 +2129,10 @@
             const doctor = document.getElementById('adm-rep-doctor').value.trim();
             const lines = document.getElementById('adm-rep-tests').value.trim().split('\n').filter(Boolean);
             const tests = lines.map(line => {
-                const [name, val, ref] = line.split('|').map(x => (x || '').trim());
-                return { name: name || 'Lab Investigation', val: val || 'Normal', ref: ref || 'Normal' };
+                const [name, val, ref, status] = line.split('|').map(x => (x || '').trim());
+                const item = { name: name || 'Lab Investigation', val: val || 'Normal', ref: ref || 'Normal' };
+                item.status = status || classifyTestStatus(item);
+                return item;
             });
 
             const record = { code, phone, patient, date: todayDhaka(), doctor, tests };
