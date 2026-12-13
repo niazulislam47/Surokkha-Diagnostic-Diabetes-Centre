@@ -32,6 +32,8 @@
 
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- html2pdf.js for Direct Bengali PDF Slip Generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
     <style>
         body {
@@ -70,7 +72,7 @@
     <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-950 text-white py-4 sm:py-5 px-4 border-b-2 border-amber-400 text-center shadow-md">
         <div class="max-w-7xl mx-auto">
             <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-bengali text-white drop-shadow-sm">
-                সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াগনস্টিক সেন্টার
+                সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার
             </h1>
             <p class="text-xs sm:text-sm text-emerald-200 font-bengali mt-1 font-semibold">
                 কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী • হটলাইন: ০১৭১৬-৬১৮২৬১
@@ -282,8 +284,7 @@
             </div>
         </section>
 
-        <!-- 4. SPECIALIST DOCTORS DIRECTORY SECTION -->
-        <!-- LIVE SERIAL STATUS (সবার জন্য, ব্যক্তিগত তথ্য ছাড়া) -->
+        <!-- LIVE SERIAL STATUS -->
         <section id="live-serials" class="py-12 lg:py-16 bg-white border-t border-slate-200/70 font-bengali">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
@@ -298,6 +299,7 @@
             </div>
         </section>
 
+        <!-- 4. SPECIALIST DOCTORS DIRECTORY SECTION -->
         <section id="doctors" class="py-16 lg:py-24 bg-gradient-to-b from-emerald-950 via-teal-950 to-slate-900 text-white">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center max-w-3xl mx-auto space-y-3 mb-10">
@@ -423,7 +425,7 @@
                             সেনবাগে পূর্ণাঙ্গ <span class="text-amber-400">ডায়াবেটিস চিকিৎসা</span> ও নিয়মিত ফলোআপ
                         </h2>
                         <p class="text-emerald-100/85 text-sm sm:text-base leading-relaxed font-bengali">
-                            ডায়াবেটিস নিয়ন্ত্রণে রাখতে নিয়মিত পরীক্ষা ও বিশেষজ্ঞ পরামর্শ অপরিহার্য। ডাঃ দেবাংশু ভৌমিক মিঠুন  (সিসিডি, বারডেম) ও অভিজ্ঞ টিমের তত্ত্বাবধানে পাচ্ছেন পূর্ণাঙ্গ ডায়াবেটিস কেয়ার।
+                            ডায়াবেটিস নিয়ন্ত্রণে রাখতে নিয়মিত পরীক্ষা ও বিশেষজ্ঞ পরামর্শ অপরিহার্য। ডাঃ দেবাংশু ভৌমিক মিঠুন (সিসিডি, বারডেম) ও অভিজ্ঞ টিমের তত্ত্বাবধানে পাচ্ছেন পূর্ণাঙ্গ ডায়াবেটিস কেয়ার।
                         </p>
                         <div class="pt-2 flex flex-wrap gap-3">
                             <button type="button" onclick="openDiabetologistModal()" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-xl shadow-lg transition-all cursor-pointer">
@@ -554,7 +556,7 @@
             </div>
         </section>
 
-        <!-- 8. PATIENT FEEDBACK SECTION (SUBMITS DIRECTLY FROM WEBSITE WITHOUT REDIRECTING USER'S MAIL APP) -->
+        <!-- 8. PATIENT FEEDBACK SECTION -->
         <section id="feedback" class="py-16 lg:py-20 bg-gradient-to-b from-slate-50 to-emerald-50/60 border-t border-slate-200/80">
             <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="bg-white rounded-3xl border border-slate-200/90 shadow-soft p-6 sm:p-10">
@@ -595,7 +597,7 @@
                                     <option value="প্যাথলজি ও ল্যাব টেস্ট">প্যাথলজি ও ল্যাব টেস্ট</option>
                                     <option value="ডায়াবেটিস চেকআপ ও পরামর্শ">ডায়াবেটিস চেকআপ ও পরামর্শ</option>
                                     <option value="ডিজিটাল এক্স-রে ও আল্ট্রাসনোগ্রাম">ডিজিটাল এক্স-রে ও আল্ট্রাসনোগ্রাম</option>
-                                    <option value=" ল্যাব টেস্ট স্যাম্পল কালেকশন">স্যাম্পল কালেকশন</option>
+                                    <option value="ল্যাব টেস্ট স্যাম্পল কালেকশন">স্যাম্পল কালেকশন</option>
                                     <option value="অন্যান্য সেবা">অন্যান্য সেবা</option>
                                 </select>
                             </div>
@@ -694,7 +696,7 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 1: DOCTOR SERIAL BOOKING + PRINT / AUTO-DOWNLOAD + MAIL COPY
+         MODAL 1: DOCTOR SERIAL BOOKING + BEAUTIFUL PDF SLIP DOWNLOAD
     ====================================================================== -->
     <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-100 overflow-hidden my-8 font-bengali">
@@ -744,43 +746,78 @@
                 </div>
 
                 <button type="submit" class="w-full py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-md transition-all cursor-pointer">
-                    সিরিয়াল নিশ্চিত করুন ও স্লিপ তৈরি করুন
+                    সিরিয়াল নিশ্চিত করুন ও PDF স্লিপ তৈরি করুন
                 </button>
             </form>
 
-            <!-- Printable Token Slip View -->
+            <!-- Printable & PDF Exportable Token Slip View -->
             <div id="booking-slip-view" class="hidden p-6 space-y-4">
                 <div id="slip-mail-status" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-bold"></div>
 
-                <div id="printable-area" class="border-2 border-dashed border-emerald-700 rounded-2xl p-5 bg-emerald-50/40 space-y-4">
-                    <div class="text-center border-b border-emerald-200 pb-3">
-                        <h4 class="text-base font-extrabold text-emerald-950">সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার</h4>
-                        <p class="text-xs text-slate-600">কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী</p>
-                        <p class="text-xs font-bold text-emerald-800 mt-0.5">হটলাইন: ০১৭১৬-৬১৮২৬১</p>
-                    </div>
-
-                    <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-emerald-200">
-                        <div>
-                            <span class="text-[11px] text-slate-500 block">সিরিয়াল টোকেন নম্বর</span>
-                            <span id="slip-serial-no" class="text-xl font-extrabold text-emerald-800">#SD-104</span>
+                <!-- Styled Receipt Card (Used both for Preview, Print & PDF Generation) -->
+                <div id="printable-area" class="rounded-2xl overflow-hidden border-2 border-emerald-800 bg-white shadow-sm">
+                    <!-- Top Header Banner inside Slip -->
+                    <div class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white px-5 py-4 text-center border-b-2 border-amber-400">
+                        <div class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold tracking-wide mb-1">
+                            অ্যাপয়েন্টমেন্ট সিরিয়াল স্লিপ
                         </div>
-                        <div class="text-right">
-                            <span class="text-[11px] text-slate-500 block">তারিখ</span>
-                            <span id="slip-date" class="text-sm font-bold text-slate-900"></span>
+                        <h4 class="text-lg font-extrabold tracking-tight text-white">সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার</h4>
+                        <p class="text-xs text-emerald-100 mt-0.5">কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী</p>
+                        <p class="text-xs font-bold text-amber-300 mt-0.5">সিরিয়াল ও জরুরি হটলাইন: ০১৭১৬-৬১৮২৬১</p>
+                    </div>
+
+                    <div class="p-5 space-y-4 bg-gradient-to-b from-emerald-50/40 to-white">
+                        <!-- Token & Date Highlight Box -->
+                        <div class="flex items-center justify-between bg-white p-3.5 rounded-xl border-2 border-dashed border-emerald-600 shadow-2xs">
+                            <div>
+                                <span class="text-[11px] font-semibold text-slate-500 block">সিরিয়াল টোকেন নম্বর</span>
+                                <span id="slip-serial-no" class="text-2xl font-extrabold text-emerald-800 tracking-wide">#SD-104</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-[11px] font-semibold text-slate-500 block">সাক্ষাতের তারিখ</span>
+                                <span id="slip-date" class="text-sm font-extrabold text-slate-900 bg-amber-100/80 px-2.5 py-0.5 rounded-lg inline-block mt-0.5"></span>
+                            </div>
+                        </div>
+
+                        <!-- Patient & Doctor Details Table -->
+                        <div class="bg-white rounded-xl border border-slate-200/90 divide-y divide-slate-100 text-xs sm:text-sm">
+                            <div class="flex justify-between items-start px-3.5 py-2.5 gap-3">
+                                <span class="text-slate-500 font-medium shrink-0">বিশেষজ্ঞ ডাক্তার:</span>
+                                <strong id="slip-doctor" class="text-emerald-950 text-right font-extrabold"></strong>
+                            </div>
+                            <div class="flex justify-between items-start px-3.5 py-2.5 gap-3">
+                                <span class="text-slate-500 font-medium shrink-0">সাক্ষাতের সময়:</span>
+                                <strong id="slip-schedule" class="text-emerald-800 text-right font-bold"></strong>
+                            </div>
+                            <div class="flex justify-between items-center px-3.5 py-2.5 gap-3">
+                                <span class="text-slate-500 font-medium shrink-0">রোগীর নাম:</span>
+                                <strong id="slip-patient" class="text-slate-900 text-right font-extrabold"></strong>
+                            </div>
+                            <div class="flex justify-between items-center px-3.5 py-2.5 gap-3">
+                                <span class="text-slate-500 font-medium shrink-0">বয়স ও মোবাইল:</span>
+                                <strong id="slip-contact" class="text-slate-900 text-right font-bold"></strong>
+                            </div>
+                            <div id="slip-problem-row" class="flex justify-between items-start px-3.5 py-2.5 gap-3">
+                                <span class="text-slate-500 font-medium shrink-0">সমস্যা / বিবরণ:</span>
+                                <strong id="slip-problem" class="text-slate-800 text-right font-semibold"></strong>
+                            </div>
+                        </div>
+
+                        <!-- Heartfelt Thank You & Serial Discipline Message -->
+                        <div class="rounded-xl bg-amber-50/90 border border-amber-300/80 p-3.5 text-center space-y-1">
+                            <p class="text-xs sm:text-sm font-extrabold text-emerald-950">
+                                🙏 সুশৃঙ্খলভাবে সিরিয়াল মেইনটেইন করার জন্য ও ধৈর্য ধরে অপেক্ষা করার জন্য আপনাকে আন্তরিক ধন্যবাদ।
+                            </p>
+                            <p class="text-[11px] text-slate-700 leading-relaxed">
+                                আপনার সহযোগিতা আমাদের চিকিৎসা সেবাকে আরও সুন্দর ও গতিশীল করে। অনুগ্রহ করে নির্ধারিত সময়ের ১৫ মিনিট পূর্বে উপস্থিত থাকুন এবং রিসেপশনে এই PDF স্লিপটি প্রদর্শন করুন।
+                            </p>
+                        </div>
+
+                        <div class="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-slate-200">
+                            <span>সুরক্ষা ডায়াগনস্টিক • সেনবাগ</span>
+                            <span>সুস্থ থাকুন, নিরাপদে থাকুন</span>
                         </div>
                     </div>
-
-                    <div class="space-y-1.5 text-xs sm:text-sm">
-                        <div class="flex justify-between"><span class="text-slate-500">ডাক্তার:</span> <strong id="slip-doctor" class="text-slate-900 text-right"></strong></div>
-                        <div class="flex justify-between"><span class="text-slate-500">সাক্ষাতের সময়:</span> <strong id="slip-schedule" class="text-emerald-800 text-right"></strong></div>
-                        <div class="flex justify-between"><span class="text-slate-500">রোগীর নাম:</span> <strong id="slip-patient" class="text-slate-900"></strong></div>
-                        <div class="flex justify-between"><span class="text-slate-500">বয়স ও মোবাইল:</span> <strong id="slip-contact" class="text-slate-900"></strong></div>
-                        <div id="slip-problem-row" class="flex justify-between"><span class="text-slate-500">সমস্যা:</span> <strong id="slip-problem" class="text-slate-900 text-right"></strong></div>
-                    </div>
-
-                    <p class="text-[11px] text-center text-slate-500 pt-2 border-t border-emerald-200">
-                        * প্রিন্ট না করলে স্লিপটি অটো ডাউনলোড হবে এবং ১ কপি মেইলে পাঠানো হয়েছে।
-                    </p>
                 </div>
 
                 <div class="flex flex-wrap gap-2.5 no-print">
@@ -788,9 +825,9 @@
                         <i data-lucide="printer" class="w-4 h-4"></i>
                         <span>স্লিপ প্রিন্ট করুন</span>
                     </button>
-                    <button type="button" onclick="downloadSlipCopy()" class="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer">
-                        <i data-lucide="download" class="w-4 h-4"></i>
-                        <span>স্লিপ ডাউনলোড</span>
+                    <button type="button" onclick="downloadSlipCopy(true)" class="flex-1 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i data-lucide="file-down" class="w-4 h-4"></i>
+                        <span>PDF স্লিপ ডাউনলোড</span>
                     </button>
                     <button type="button" onclick="closeBookingModal()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm cursor-pointer">
                         বন্ধ করুন
@@ -857,7 +894,7 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 3: HEALTH PACKAGE & HOME COLLECTION BOOKING (SENDS NAME, PHONE, ADDRESS TO MAIL)
+         MODAL 3: HEALTH PACKAGE & HOME COLLECTION BOOKING
     ====================================================================== -->
     <div id="home-collection-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-100 overflow-hidden my-8 font-bengali">
@@ -1018,8 +1055,6 @@
     <script>
         const OWNER_EMAIL = "surokkha.dc.info@gmail.com";
 
-        // ===== শেয়ার্ড লাইভ ডেটাবেস (Firebase Realtime Database) =====
-        // নিচের ঘরগুলো পূরণ করলে সব ডিভাইসে সিরিয়াল লাইভ আপডেট হবে। ফাঁকা থাকলে ডেমো মোড (শুধু এই ব্রাউজারে) চলবে।
         const FIREBASE_CONFIG = {
             apiKey: "AIzaSyAemn2pEHlgLXg0AtJgfKntiNSbfDNosek",
             authDomain: "surokkha2024.firebaseapp.com",
@@ -1027,9 +1062,7 @@
             projectId: "surokkha2024",
             appId: "1:456851452422:web:5edada85b25a920a53c987"
         };
-        // Firebase Authentication-এ তৈরি অ্যাডমিন ইউজারের ইমেইল। পাসওয়ার্ড Firebase সার্ভারে যাচাই হয়, এই ফাইলে থাকে না।
         const ADMIN_EMAIL = "debangshu@surokkha-senbag.com";
-        // শুধু ডেমো মোডের জন্য (Firebase সংযুক্ত না থাকলে)। আসল অ্যাডমিন পাসওয়ার্ড কখনো এই ফাইলে লিখবেন না।
         const LOCAL_DEMO_PASSWORD = "demo-only-1234";
 
         const DOCTORS = [
@@ -1059,7 +1092,6 @@
             { id: 12, name: "Digital 12-Lead ECG", category: "Cardiac", price: 350, prep: "তাৎক্ষণিক রিপোর্ট" }
         ];
 
-        // Google Drive Report Map by Invoice ID
         const DRIVE_REPORTS = {
             "SD-2026-104": {
                 patient: "মোঃ আব্দুল করিম (বয়স: ৪৮)",
@@ -1086,10 +1118,9 @@
         let selectedTestIds = new Set([1, 2]);
         let lastGeneratedSlip = null;
 
-        // ===== SERIAL STORE: সবার জন্য পাবলিক তথ্য (queue) + শুধু অ্যাডমিনের জন্য রোগীর তথ্য (private) =====
         const SHARED_MODE = !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.databaseURL);
-        let publicSerials = [];     // সবাই দেখে: টোকেন, ডাক্তার, তারিখ, অবস্থা
-        let privateSerials = {};    // শুধু অ্যাডমিন: নাম, বয়স, মোবাইল, সমস্যা
+        let publicSerials = [];
+        let privateSerials = {};
         let isAdmin = false;
         let fb = null;
         let fbConnected = false;
@@ -1191,7 +1222,6 @@
             writeLocal(); refreshSerialViews();
         }
 
-        // ===== সবার জন্য লাইভ সিরিয়াল বোর্ড (রোগীর নাম/মোবাইল দেখানো হয় না) =====
         function renderLiveBoard() {
             const el = document.getElementById('live-board');
             if (!el) return;
@@ -1225,7 +1255,6 @@
             }).join('');
         }
 
-        // Stored Website Comments (No mail app redirect)
         let websiteComments = JSON.parse(localStorage.getItem('surokkha_comments') || 'null') || [
             { name: "মোঃ শামীম", service: "প্যাথলজি ও ল্যাব টেস্ট", comment: "খুব দ্রুত ও নির্ভুল রিপোর্ট পেয়েছি। সেনবাগের জন্য দারুণ সেবা।", time: "আজ" }
         ];
@@ -1234,7 +1263,6 @@
             localStorage.setItem('surokkha_comments', JSON.stringify(websiteComments));
         }
 
-        // Send data silently via FormSubmit AJAX so user is NOT redirected to mail client
         async function sendSilentMail(subject, payloadObj) {
             try {
                 await fetch(`https://formsubmit.co/ajax/${OWNER_EMAIL}`, {
@@ -1247,7 +1275,6 @@
             }
         }
 
-        // RENDER DOCTORS
         function renderDoctors() {
             const grid = document.getElementById('doctors-grid');
             if (!grid) return;
@@ -1348,7 +1375,6 @@
             if (window.location.hash.startsWith('#doctor/')) history.replaceState(null, '', window.location.pathname);
         };
 
-        // TESTS SECTION
         window.openTestsSection = function() {
             closeDoctorProfileView();
             const el = document.getElementById('tests');
@@ -1419,7 +1445,7 @@
             summary.classList.remove('hidden');
         }
 
-        // BOOKING MODAL + AUTO DOWNLOAD + MAIL COPY + ADMIN RECORD
+        // BOOKING MODAL + BEAUTIFUL PDF SLIP GENERATION
         function populateBookingSelect() {
             document.getElementById('booking-doctor-select').innerHTML = DOCTORS.map(d => `<option value="${d.id}">${d.name} (${d.department})</option>`).join('');
         }
@@ -1489,7 +1515,7 @@
             };
             lastGeneratedSlip = slipData;
 
-            // Populate Slip UI
+            // Populate Styled Slip UI
             document.getElementById('slip-serial-no').textContent = token;
             document.getElementById('slip-date').textContent = date;
             document.getElementById('slip-doctor').textContent = doc.name;
@@ -1510,54 +1536,62 @@
                 "সমস্যা": slipData.problem
             });
 
-            document.getElementById('slip-mail-status').textContent = `✓ সিরিয়াল নিশ্চিত হয়েছে! ১ কপি স্লিপ ${OWNER_EMAIL} মেইলে পাঠানো হয়েছে এবং স্লিপটি ডাউনলোড করা হয়েছে।`;
+            document.getElementById('slip-mail-status').textContent = `✓ সিরিয়াল নিশ্চিত হয়েছে! সুন্দর ডিজাইনের PDF স্লিপ তৈরি ও ডাউনলোড হচ্ছে এবং ১ কপি ${OWNER_EMAIL} মেইলে পাঠানো হয়েছে।`;
             document.getElementById('booking-form').classList.add('hidden');
             document.getElementById('booking-slip-view').classList.remove('hidden');
 
-            // Auto-download slip copy so if user doesn't print, they have a downloaded copy
-            downloadSlipCopy(false);
-
             if (window.lucide) lucide.createIcons();
-            showToast(`সিরিয়াল ${token} সম্পন্ন! ১ কপি ডাউনলোড ও ১ কপি মেইলে পাঠানো হয়েছে।`);
+
+            // Wait slightly so DOM fonts/layout render cleanly, then auto-generate PDF
+            setTimeout(() => {
+                downloadSlipCopy(false);
+            }, 350);
+
+            showToast(`সিরিয়াল ${token} সম্পন্ন! PDF স্লিপ ডাউনলোড হচ্ছে।`);
         }
 
         function printSlipManual() {
             window.print();
         }
 
-        function downloadSlipCopy(showMsg = true) {
+        async function downloadSlipCopy(showMsg = true) {
             if (!lastGeneratedSlip) return;
             const s = lastGeneratedSlip;
-            const content = [
-                "==========================================",
-                "সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার",
-                "কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী",
-                "হটলাইন: ০১৭১৬-৬১৮২৬১",
-                "==========================================",
-                `সিরিয়াল টোকেন নম্বর: ${s.token}`,
-                `তারিখ: ${s.date}`,
-                `ডাক্তার: ${s.doctorName}`,
-                `সাক্ষাতের সময়: ${s.schedule}`,
-                `রোগীর নাম: ${s.patientName}`,
-                `বয়স: ${s.age} বছর`,
-                `মোবাইল নম্বর: ${s.phone}`,
-                `সমস্যা: ${s.problem}`,
-                "=========================================="
-            ].join("\n");
+            const slipElement = document.getElementById('printable-area');
+            const filename = `Surokkha-Serial-${s.token.replace('#', '')}.pdf`;
 
-            const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `Surokkha-Serial-${s.token.replace('#', '')}.txt`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            if (showMsg) showToast("সিরিয়াল স্লিপের কপি ডাউনলোড হয়েছে।");
+            if (typeof html2pdf !== 'undefined' && slipElement) {
+                try {
+                    const opt = {
+                        margin: [12, 12, 12, 12],
+                        filename: filename,
+                        image: { type: 'jpeg', quality: 0.98 },
+                        html2canvas: {
+                            scale: 2,
+                            useCORS: true,
+                            backgroundColor: '#ffffff',
+                            logging: false
+                        },
+                        jsPDF: {
+                            unit: 'mm',
+                            format: 'a5',
+                            orientation: 'portrait'
+                        }
+                    };
+                    await html2pdf().set(opt).from(slipElement).save();
+                    if (showMsg) showToast("সুন্দর ডিজাইনের PDF সিরিয়াল স্লিপ ডাউনলোড হয়েছে।");
+                    return;
+                } catch (err) {
+                    console.warn("PDF generation fallback to print:", err);
+                }
+            }
+
+            // Fallback to native browser Print-to-PDF if CDN is blocked offline
+            window.print();
+            if (showMsg) showToast("প্রিন্ট বা Save as PDF অপশন থেকে স্লিপটি সেইভ করুন।");
         }
 
-        // ADMIN SERIAL MAINTAIN PANEL (পাসওয়ার্ড দিয়ে সুরক্ষিত)
+        // ADMIN SERIAL MAINTAIN PANEL
         function syncAdminView() {
             document.getElementById('admin-login').classList.toggle('hidden', isAdmin);
             document.getElementById('admin-panel').classList.toggle('hidden', !isAdmin);
@@ -1609,7 +1643,7 @@
             try {
                 if (SHARED_MODE) {
                     if (!fb) throw { code: 'auth/network-request-failed' };
-                    await withTimeout(fb.auth.signInWithEmailAndPassword(ADMIN_EMAIL, input.value));   // onAuthStateChanged → setAdmin(true)
+                    await withTimeout(fb.auth.signInWithEmailAndPassword(ADMIN_EMAIL, input.value));
                 } else {
                     if (input.value !== LOCAL_DEMO_PASSWORD) throw { code: 'auth/wrong-password' };
                     setAdmin(true);
@@ -1680,7 +1714,6 @@
             }
         };
 
-        // REPORT MODAL (GOOGLE DRIVE DOWNLOAD)
         window.openReportModal = function() {
             const modal = document.getElementById('report-modal');
             modal.classList.remove('hidden'); modal.classList.add('flex');
@@ -1713,7 +1746,6 @@
             showToast(`ইনভয়েস ${inv} এর গুগল ড্রাইভ রিপোর্ট লিংক পাওয়া গেছে।`);
         }
 
-        // HEALTH PACKAGE & HOME COLLECTION MODAL (SENDS NAME, PHONE, ADDRESS TO MAIL)
         window.openPackageBookingModal = function(pkgName) {
             document.getElementById('package-modal-title').textContent = "হেলথ প্যাকেজ বুকিং";
             document.getElementById('pkg-selected-name').value = pkgName;
@@ -1730,7 +1762,7 @@
                 document.getElementById('pkg-selected-name').value = `ল্যাব টেস্ট (${selected.length} টি)`;
                 document.getElementById('home-collection-tests').value = selected.join(', ');
             } else {
-                document.getElementById('pkg-selected-name').value = "ল্যাব টেস্ট কালেকশন ";
+                document.getElementById('pkg-selected-name').value = "ল্যাব টেস্ট কালেকশন";
             }
             const modal = document.getElementById('home-collection-modal');
             modal.classList.remove('hidden'); modal.classList.add('flex');
@@ -1763,7 +1795,6 @@
             showToast(`ধন্যবাদ ${name}! আপনার নাম, মোবাইল নম্বর ও ঠিকানা (${address}) ${OWNER_EMAIL} মেইলে পাঠানো হয়েছে।`);
         }
 
-        // DIABETOLOGIST MODAL
         window.openDiabetologistModal = function() {
             const modal = document.getElementById('diabetologist-modal');
             modal.classList.remove('hidden'); modal.classList.add('flex');
@@ -1775,7 +1806,6 @@
             modal.classList.add('hidden'); modal.classList.remove('flex');
         };
 
-        // WEBSITE FEEDBACK FORM (NO MAILTO REDIRECT)
         function renderRecentComments() {
             const listEl = document.getElementById('recent-comments-list');
             if (!listEl) return;
@@ -1800,7 +1830,6 @@
             saveComments();
             renderRecentComments();
 
-            // Send quietly to owner email without opening user's email app
             sendSilentMail(`নতুন ওয়েবসাইট মন্তব্য - ${name} (${service})`, {
                 "নাম": name,
                 "গৃহীত সেবা": service,
