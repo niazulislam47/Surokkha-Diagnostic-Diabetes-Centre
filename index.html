@@ -45,23 +45,43 @@
         .font-bengali {
             font-family: 'Hind Siliguri', sans-serif;
         }
+        @page {
+            size: A5 portrait;
+            margin: 10mm;
+        }
         @media print {
-            body * {
-                visibility: hidden;
+            body > *:not(#booking-modal) {
+                display: none !important;
             }
-            #printable-area, #printable-area * {
-                visibility: visible;
+            #booking-modal {
+                position: static !important;
+                display: block !important;
+                background: transparent !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                overflow: visible !important;
             }
-            #printable-area {
-                position: fixed;
-                left: 0;
-                top: 0;
-                width: 100%;
-                background: white;
-                padding: 24px;
+            #booking-modal > div {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                max-width: 100% !important;
             }
+            #booking-modal > div > div:first-child,
+            #booking-form,
+            #slip-mail-status,
             .no-print {
                 display: none !important;
+            }
+            #booking-slip-view {
+                display: block !important;
+                padding: 0 !important;
+            }
+            #printable-area {
+                width: 100% !important;
+                margin: 0 auto !important;
+                page-break-inside: avoid;
+                break-inside: avoid;
             }
         }
     </style>
@@ -853,41 +873,68 @@
             </div>
 
             <div class="p-6 space-y-5">
+                <!-- Step 1: Search by Unique SD Code -->
                 <form onsubmit="lookupReport(event)" class="space-y-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">ইনভয়েস / রিপোর্ট নম্বর (Invoice ID) *</label>
-                        <input type="text" id="report-invoice-id" value="SD-2026-104" required placeholder="যেমন: SD-2026-104 বা SD-2026-105" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono font-bold uppercase focus:outline-none focus:ring-2 focus:ring-teal-600">
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ইউনিক রিপোর্ট কোড (যেমন: SD02 বা SD01) *</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="report-invoice-id" value="SD02" required placeholder="যেমন: SD02" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono font-bold uppercase focus:outline-none focus:ring-2 focus:ring-teal-600">
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-md transition-all cursor-pointer shrink-0">
+                                রিপোর্ট খুঁজুন
+                            </button>
+                        </div>
                     </div>
-                    <button type="submit" class="w-full py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm shadow-md transition-all cursor-pointer">
-                        ড্রাইভ রিপোর্ট খুঁজুন
-                    </button>
                 </form>
 
-                <div id="report-result-card" class="border border-slate-200 rounded-2xl p-4 bg-slate-50 space-y-3">
+                <div id="report-not-found" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold text-center">
+                    দুঃখিত! এই কোডে কোনো রিপোর্ট পাওয়া যায়নি। সঠিক কোড (যেমন: SD01, SD02) লিখে আবার চেষ্টা করুন।
+                </div>
+
+                <!-- Step 2: Summary Preview + Phone Verification -->
+                <div id="report-result-card" class="hidden border border-slate-200 rounded-2xl p-4 bg-slate-50 space-y-4">
                     <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
                         <div>
-                            <span class="text-[11px] font-bold text-emerald-700 uppercase">Google Drive Ready Report</span>
-                            <h4 id="rep-patient-name" class="font-extrabold text-slate-900 text-sm">মোঃ আব্দুল করিম (বয়স: ৪৮)</h4>
-                            <p id="rep-meta-info" class="text-xs text-slate-500">Invoice: SD-2026-104 • Ref: ডাঃ দেবাংশু ভৌমিক মিঠুন</p>
+                            <span class="text-[11px] font-bold text-emerald-700 uppercase">রিপোর্ট প্রস্তুত রয়েছে • কোড: <span id="rep-code-badge">SD02</span></span>
+                            <h4 id="rep-patient-name" class="font-extrabold text-slate-900 text-base mt-0.5">মোঃ আরিফুল ইসলাম (বয়স: ৩৮)</h4>
+                            <p id="rep-meta-info" class="text-xs text-slate-500">তারিখ: ১৩-১২-২০২৬ • Ref: ডাঃ দেবাংশু ভৌমিক মিঠুন</p>
                         </div>
-                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Drive Ready</span>
+                        <span id="rep-lock-badge" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold flex items-center gap-1">
+                            <i data-lucide="lock" class="w-3 h-3"></i> যাচাই বাকি
+                        </span>
                     </div>
 
-                    <div id="rep-tests-summary" class="space-y-2 text-xs">
-                        <div class="flex justify-between p-2 rounded-lg bg-white border border-slate-100">
-                            <span class="font-semibold text-slate-700">HbA1c (Glycated Hemoglobin)</span>
-                            <span class="font-extrabold text-emerald-800">6.4% (Controlled)</span>
-                        </div>
-                        <div class="flex justify-between p-2 rounded-lg bg-white border border-slate-100">
-                            <span class="font-semibold text-slate-700">Fasting Blood Glucose</span>
-                            <span class="font-extrabold text-slate-900">5.8 mmol/L</span>
-                        </div>
+                    <!-- Test Names Summary (Shown before verification, results hidden until verified) -->
+                    <div class="space-y-1.5">
+                        <span class="text-[11px] font-bold text-slate-600 block">সম্পন্নকৃত পরীক্ষাসমূহের সারসংক্ষেপ:</span>
+                        <div id="rep-tests-summary" class="space-y-1.5 text-xs"></div>
                     </div>
 
-                    <a id="drive-download-link" href="https://drive.google.com/drive/folders/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-2">
-                        <i data-lucide="hard-drive-download" class="w-4 h-4"></i>
-                        <span>গুগল ড্রাইভ থেকে রিপোর্ট ডাউনলোড করুন</span>
-                    </a>
+                    <!-- Phone Verification Box -->
+                    <div id="rep-verify-box" class="p-3.5 rounded-xl bg-amber-50/90 border border-amber-300 space-y-2.5">
+                        <label for="rep-verify-phone" class="block text-xs font-extrabold text-slate-900">
+                            রিপোর্ট দেখতে ও PDF ডাউনলোড করতে এন্ট্রিকৃত মোবাইল নম্বর দিন:
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="text" id="rep-verify-phone" placeholder="যেমন: 200 বা 017XXXXXXXX" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                            <button type="button" onclick="verifyAndUnlockReport()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs cursor-pointer shrink-0">
+                                যাচাই করুন
+                            </button>
+                        </div>
+                        <p id="rep-verify-error" class="hidden text-xs font-extrabold text-rose-700">
+                            ❌ ভুল মোবাইল নম্বর! সিরিয়াল বা এন্ট্রির সময় দেওয়া সঠিক নম্বরটি দিন।
+                        </p>
+                    </div>
+
+                    <!-- Unlocked Download Button (Shown only after phone matches) -->
+                    <div id="rep-download-box" class="hidden space-y-2.5 pt-1">
+                        <div class="p-2.5 rounded-xl bg-emerald-100/80 border border-emerald-300 text-emerald-950 text-xs font-bold text-center">
+                            ✓ মোবাইল নম্বর যাচাই সফল হয়েছে! এখন সরাসরি PDF রিপোর্ট ডাউনলোড করতে পারবেন।
+                        </div>
+                        <button type="button" onclick="downloadVerifiedReportPDF()" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md cursor-pointer">
+                            <i data-lucide="file-down" class="w-4 h-4"></i>
+                            <span>অফিসিয়াল ল্যাব রিপোর্ট (PDF) ডাউনলোড করুন</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -937,43 +984,43 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 4: ADMIN SERIAL MAINTAIN PANEL
-    ====================================================================== -->
-    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8 font-bengali">
-            <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
-                <div>
-                    <span class="text-xs text-amber-300 font-bold">অ্যাডমিন কন্ট্রোল</span>
-                    <h3 class="text-lg font-extrabold">ডাক্তার সিরিয়াল মেইনটেইন প্যানেল</h3>
+                    <div class="flex items-center gap-3 text-xs font-extrabold" id="admin-serial-stats"></div>
                 </div>
-                <div class="flex items-center gap-2"><button id="admin-logout-btn" type="button" onclick="adminLogout()" class="hidden px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold cursor-pointer">লগআউট</button><button type="button" onclick="closeAdminModal()" class="p-2 rounded-xl hover:bg-white/10 text-white cursor-pointer">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button></div>
-            </div>
 
-            <div id="admin-login" class="p-6 space-y-4">
-                <p class="text-sm text-slate-600">সিরিয়াল তালিকা দেখতে অ্যাডমিন পাসওয়ার্ড দিন।</p>
-                <p id="admin-conn" class="text-xs font-bold text-slate-500"></p>
-                <form onsubmit="adminLogin(event)" class="space-y-3">
-                    <div>
-                        <label for="admin-password" class="text-xs font-bold text-slate-700 block mb-1">পাসওয়ার্ড</label>
-                        <input type="password" id="admin-password" required autocomplete="current-password" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
-                    </div>
-                    <p id="admin-login-error" class="hidden text-xs font-bold text-rose-700"></p>
-                    <button id="admin-login-btn" type="submit" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer disabled:opacity-60">প্রবেশ করুন</button>
-                </form>
-            </div>
-            <div id="admin-panel" class="hidden p-6 space-y-5">
-                <div id="admin-mode-note" class="hidden px-4 py-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">ডেমো মোড: Firebase সংযুক্ত নয়, তাই সিরিয়াল শুধু এই ব্রাউজারে সংরক্ষিত হচ্ছে।</div>
-                <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                    <div>
-                        <label class="text-xs font-bold text-slate-600 block mb-1">ডাক্তার অনুযায়ী সিরিয়াল ফিল্টার করুন:</label>
-                        <select id="admin-doctor-filter" onchange="renderAdminSerials()" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold text-slate-900">
-                            <option value="all">সব বিশেষজ্ঞ ডাক্তার</option>
-                        </select>
-                    </div>
-                    <div id="admin-serial-stats" class="flex items-center gap-3 text-xs font-extrabold"></div>
-                </div>
+                <!-- Admin Report Indexer (Add New Report by SD Code & Phone) -->
+                <details class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4">
+                    <summary class="font-extrabold text-sm text-emerald-950 cursor-pointer flex items-center justify-between">
+                        <span>+ নতুন ল্যাব রিপোর্ট যুক্ত করুন (SD কোড ও মোবাইল নম্বর ইনডেক্স)</span>
+                        <span class="text-xs text-emerald-700">ক্লিক করুন</span>
+                    </summary>
+                    <form onsubmit="adminAddReport(event)" class="mt-4 grid sm:grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">রিপোর্ট কোড (যেমন: SD03) *</label>
+                            <input type="text" id="adm-rep-code" required placeholder="SD03" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white uppercase font-mono font-bold">
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">যাচাই মোবাইল নম্বর (যেমন: 200) *</label>
+                            <input type="text" id="adm-rep-phone" required placeholder="017XXXXXXXX বা 200" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold">
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">রোগীর নাম ও বয়স *</label>
+                            <input type="text" id="adm-rep-patient" required placeholder="মোঃ করিম (বয়স: ৪৫)" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">রেফার্ড ডাক্তার *</label>
+                            <input type="text" id="adm-rep-doctor" required value="ডাঃ দেবাংশু ভৌমিক মিঠুন" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="font-bold text-slate-700 block mb-1">টেস্ট ও ফলাফল (প্রতি লাইনে: টেস্টের নাম | ফলাফল | স্বাভাবিক মাত্রা) *</label>
+                            <textarea id="adm-rep-tests" rows="2" required placeholder="HbA1c | 6.2% | 4.0 - 5.6%&#10;Fasting Blood Glucose | 5.6 mmol/L | 3.9 - 6.1 mmol/L" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white"></textarea>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold cursor-pointer">
+                                রিপোর্ট ইনডেক্সে সংরক্ষণ করুন
+                            </button>
+                        </div>
+                    </form>
+                </details>
 
                 <div class="overflow-x-auto border border-slate-200 rounded-2xl">
                     <table class="w-full text-left border-collapse text-xs sm:text-sm">
@@ -1092,26 +1139,35 @@
             { id: 12, name: "Digital 12-Lead ECG", category: "Cardiac", price: 350, prep: "তাৎক্ষণিক রিপোর্ট" }
         ];
 
-        const DRIVE_REPORTS = {
-            "SD-2026-104": {
+        // Indexed Reports Registry (No personal Google Drive login required; verified by SD Code + Phone)
+        const DEFAULT_INDEXED_REPORTS = {
+            "SD01": {
+                code: "SD01",
+                phone: "01716618261",
                 patient: "মোঃ আব্দুল করিম (বয়স: ৪৮)",
-                meta: "Invoice: SD-2026-104 • Ref: ডাঃ দেবাংশু ভৌমিক মিঠুন",
+                date: "১৩-১২-২০২৬",
+                doctor: "ডাঃ দেবাংশু ভৌমিক মিঠুন",
                 tests: [
-                    { name: "HbA1c (Glycated Hemoglobin)", val: "6.4% (Controlled)" },
-                    { name: "Fasting Blood Glucose", val: "5.8 mmol/L" }
-                ],
-                driveUrl: "https://drive.google.com/drive/folders/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms"
+                    { name: "HbA1c (Glycated Hemoglobin)", val: "6.4% (Controlled)", ref: "4.0 - 5.6%" },
+                    { name: "Fasting Blood Glucose", val: "5.8 mmol/L", ref: "3.9 - 6.1 mmol/L" }
+                ]
             },
-            "SD-2026-105": {
-                patient: "সালমা আক্তার (বয়স: ৩২)",
-                meta: "Invoice: SD-2026-105 • Ref: ডাঃ খালেদা ইয়াসমিন",
+            "SD02": {
+                code: "SD02",
+                phone: "200",
+                patient: "মোঃ আরিফুল ইসলাম (বয়স: ৩৮)",
+                date: "১৩-১২-২০২৬",
+                doctor: "ডাঃ দেবাংশু ভৌমিক মিঠুন",
                 tests: [
-                    { name: "TSH (Thyroid)", val: "2.15 mIU/L (Normal)" },
-                    { name: "CBC (Hemoglobin)", val: "11.8 g/dL" }
-                ],
-                driveUrl: "https://drive.google.com/drive/folders/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms"
+                    { name: "Complete Blood Count (CBC - Hb)", val: "13.6 g/dL", ref: "13.0 - 17.0 g/dL" },
+                    { name: "Serum Creatinine (Kidney)", val: "0.95 mg/dL", ref: "0.70 - 1.30 mg/dL" },
+                    { name: "Random Blood Sugar (RBS)", val: "6.2 mmol/L", ref: "< 7.8 mmol/L" }
+                ]
             }
         };
+        let indexedReports = { ...DEFAULT_INDEXED_REPORTS, ...JSON.parse(localStorage.getItem('surokkha_reports') || '{}') };
+        let activeReportRecord = null;
+        let isReportVerified = false;
 
         let currentDept = 'All';
         let currentTestCat = 'All';
@@ -1184,6 +1240,10 @@
                     publicSerials = Object.keys(data).filter(id => /^SD-\d+$/.test(id)).map(id => ({ id, ...data[id] }));
                     refreshSerialViews();
                 }, e => setLiveState('error', errInfo(e)));
+                fb.db.ref('reports').on('value', snap => {
+                    const data = snap.val() || {};
+                    indexedReports = { ...DEFAULT_INDEXED_REPORTS, ...JSON.parse(localStorage.getItem('surokkha_reports') || '{}'), ...data };
+                });
                 fb.auth.onAuthStateChanged(u => setAdmin(!!u && u.email === ADMIN_EMAIL));
             } catch (err) {
                 setLiveState('error', errInfo(err));
@@ -1561,15 +1621,39 @@
             const filename = `Surokkha-Serial-${s.token.replace('#', '')}.pdf`;
 
             if (typeof html2pdf !== 'undefined' && slipElement) {
+                // Create a clean, flat, non-scrolled wrapper so html2canvas never renders a blank white page inside fixed modals
+                const wrapper = document.createElement('div');
+                wrapper.style.position = 'fixed';
+                wrapper.style.left = '0';
+                wrapper.style.top = '0';
+                wrapper.style.width = '460px';
+                wrapper.style.backgroundColor = '#ffffff';
+                wrapper.style.zIndex = '-9999';
+                wrapper.style.pointerEvents = 'none';
+
+                const clone = slipElement.cloneNode(true);
+                clone.style.width = '460px';
+                clone.style.margin = '0';
+                wrapper.appendChild(clone);
+                document.body.appendChild(wrapper);
+
                 try {
+                    if (document.fonts && document.fonts.ready) {
+                        await document.fonts.ready;
+                    }
+                    await new Promise(r => setTimeout(r, 150));
+
                     const opt = {
-                        margin: [12, 12, 12, 12],
+                        margin: [8, 8, 8, 8],
                         filename: filename,
                         image: { type: 'jpeg', quality: 0.98 },
                         html2canvas: {
                             scale: 2,
                             useCORS: true,
                             backgroundColor: '#ffffff',
+                            scrollX: 0,
+                            scrollY: 0,
+                            windowWidth: 500,
                             logging: false
                         },
                         jsPDF: {
@@ -1578,17 +1662,19 @@
                             orientation: 'portrait'
                         }
                     };
-                    await html2pdf().set(opt).from(slipElement).save();
+                    await html2pdf().set(opt).from(clone).save();
+                    document.body.removeChild(wrapper);
                     if (showMsg) showToast("সুন্দর ডিজাইনের PDF সিরিয়াল স্লিপ ডাউনলোড হয়েছে।");
                     return;
                 } catch (err) {
+                    if (wrapper.parentNode) document.body.removeChild(wrapper);
                     console.warn("PDF generation fallback to print:", err);
                 }
             }
 
-            // Fallback to native browser Print-to-PDF if CDN is blocked offline
+            // Fallback to native browser Print-to-PDF (now strictly 1 page)
             window.print();
-            if (showMsg) showToast("প্রিন্ট বা Save as PDF অপশন থেকে স্লিপটি সেইভ করুন।");
+            if (showMsg) showToast("প্রিন্ট বা Save as PDF অপশন থেকে ১ পেইজের স্লিপটি সেইভ করুন।");
         }
 
         // ADMIN SERIAL MAINTAIN PANEL
@@ -1725,26 +1811,191 @@
             modal.classList.add('hidden'); modal.classList.remove('flex');
         };
 
+        function normalizeReportCode(raw) {
+            return String(raw || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+        }
+
         function lookupReport(e) {
             e.preventDefault();
-            const inv = document.getElementById('report-invoice-id').value.trim().toUpperCase();
-            const found = DRIVE_REPORTS[inv] || {
-                patient: `রোগী (Invoice: ${inv})`,
-                meta: `Invoice: ${inv} • Google Drive Report Ready`,
-                tests: [{ name: "সম্পূর্ণ ডায়াগনস্টিক রিপোর্ট (PDF)", val: "Google Drive-এ প্রস্তুত" }],
-                driveUrl: "https://drive.google.com/drive/folders/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms"
-            };
+            const code = normalizeReportCode(document.getElementById('report-invoice-id').value);
+            document.getElementById('report-invoice-id').value = code;
+            const found = indexedReports[code];
+
+            const card = document.getElementById('report-result-card');
+            const notFound = document.getElementById('report-not-found');
+            isReportVerified = false;
+            activeReportRecord = null;
+
+            if (!found) {
+                card.classList.add('hidden');
+                notFound.classList.remove('hidden');
+                return;
+            }
+
+            notFound.classList.add('hidden');
+            activeReportRecord = found;
+
+            document.getElementById('rep-code-badge').textContent = found.code;
             document.getElementById('rep-patient-name').textContent = found.patient;
-            document.getElementById('rep-meta-info').textContent = found.meta;
-            document.getElementById('rep-tests-summary').innerHTML = found.tests.map(t => `
-                <div class="flex justify-between p-2 rounded-lg bg-white border border-slate-100">
-                    <span class="font-semibold text-slate-700">${t.name}</span>
-                    <span class="font-extrabold text-emerald-800">${t.val}</span>
+            document.getElementById('rep-meta-info').textContent = `তারিখ: ${found.date} • Ref: ${found.doctor}`;
+            document.getElementById('rep-lock-badge').className = 'px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold flex items-center gap-1';
+            document.getElementById('rep-lock-badge').innerHTML = '<i data-lucide="lock" class="w-3 h-3"></i> যাচাই বাকি';
+
+            // Show test names summary before verification, hide exact values until phone is verified
+            document.getElementById('rep-tests-summary').innerHTML = found.tests.map((t, idx) => `
+                <div class="flex justify-between items-center p-2 rounded-lg bg-white border border-slate-200/80">
+                    <span class="font-bold text-slate-800">${idx + 1}. ${esc(t.name)}</span>
+                    <span class="text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">ফলাফল লক করা</span>
                 </div>
             `).join('');
-            document.getElementById('drive-download-link').href = found.driveUrl;
-            showToast(`ইনভয়েস ${inv} এর গুগল ড্রাইভ রিপোর্ট লিংক পাওয়া গেছে।`);
+
+            document.getElementById('rep-verify-phone').value = '';
+            document.getElementById('rep-verify-error').classList.add('hidden');
+            document.getElementById('rep-verify-box').classList.remove('hidden');
+            document.getElementById('rep-download-box').classList.add('hidden');
+            card.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
         }
+
+        function verifyAndUnlockReport() {
+            if (!activeReportRecord) return;
+            const entered = document.getElementById('rep-verify-phone').value.trim().replace(/\s+/g, '');
+            const expected = String(activeReportRecord.phone || '').trim().replace(/\s+/g, '');
+            const errEl = document.getElementById('rep-verify-error');
+
+            // Allow exact match or last-digits match if full BD number stored
+            const isMatch = entered !== '' && (entered === expected || (expected.length >= 11 && expected.endsWith(entered) && entered.length >= 3));
+
+            if (!isMatch) {
+                errEl.classList.remove('hidden');
+                document.getElementById('rep-verify-phone').focus();
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            isReportVerified = true;
+
+            document.getElementById('rep-lock-badge').className = 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center gap-1';
+            document.getElementById('rep-lock-badge').innerHTML = '<i data-lucide="unlock" class="w-3 h-3"></i> যাচাইকৃত';
+
+            // Reveal actual test results after verification
+            document.getElementById('rep-tests-summary').innerHTML = activeReportRecord.tests.map(t => `
+                <div class="flex justify-between items-center p-2 rounded-lg bg-white border border-emerald-200">
+                    <div>
+                        <span class="font-bold text-slate-800 block">${esc(t.name)}</span>
+                        <span class="text-[10px] text-slate-500">Ref Range: ${esc(t.ref || 'Normal')}</span>
+                    </div>
+                    <span class="font-extrabold text-emerald-800">${esc(t.val)}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('rep-verify-box').classList.add('hidden');
+            document.getElementById('rep-download-box').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+            showToast(`নম্বর যাচাই সফল! ${activeReportRecord.code} রিপোর্ট ডাউনলোডের জন্য প্রস্তুত।`);
+        }
+
+        async function downloadVerifiedReportPDF() {
+            if (!activeReportRecord || !isReportVerified) return;
+            const r = activeReportRecord;
+            const wrapper = document.createElement('div');
+            wrapper.style.position = 'fixed';
+            wrapper.style.left = '0';
+            wrapper.style.top = '0';
+            wrapper.style.width = '520px';
+            wrapper.style.backgroundColor = '#ffffff';
+            wrapper.style.zIndex = '-9999';
+            wrapper.style.pointerEvents = 'none';
+            wrapper.className = 'font-bengali';
+
+            wrapper.innerHTML = `
+                <div style="border: 2px solid #065f46; border-radius: 14px; overflow: hidden; background: #fff; font-family: 'Hind Siliguri', sans-serif;">
+                    <div style="background: #064e3b; color: #fff; padding: 16px 20px; text-align: center; border-bottom: 3px solid #fbbf24;">
+                        <div style="font-size: 11px; font-weight: 700; color: #fde68a; letter-spacing: 0.5px;">ডিজিটাল ডায়াগনস্টিক ল্যাব রিপোর্ট</div>
+                        <div style="font-size: 20px; font-weight: 800; margin-top: 2px;">সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার</div>
+                        <div style="font-size: 11px; color: #d1fae5; margin-top: 2px;">কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী • ০১৭১৬-৬১৮২৬১</div>
+                    </div>
+                    <div style="padding: 18px 20px;">
+                        <div style="display: flex; justify-content: space-between; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 14px; font-size: 12px; margin-bottom: 14px;">
+                            <div>
+                                <div><strong>রিপোর্ট কোড:</strong> ${esc(r.code)}</div>
+                                <div style="margin-top: 3px;"><strong>রোগীর নাম:</strong> ${esc(r.patient)}</div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div><strong>তারিখ:</strong> ${esc(r.date)}</div>
+                                <div style="margin-top: 3px;"><strong>রেফার্ড বাই:</strong> ${esc(r.doctor)}</div>
+                            </div>
+                        </div>
+                        <table style="width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 16px;">
+                            <thead>
+                                <tr style="background: #ecfdf5; color: #064e3b; text-align: left;">
+                                    <th style="padding: 8px 10px; border: 1px solid #a7f3d0;">পরীক্ষার নাম (Investigation)</th>
+                                    <th style="padding: 8px 10px; border: 1px solid #a7f3d0;">ফলাফল (Result)</th>
+                                    <th style="padding: 8px 10px; border: 1px solid #a7f3d0;">স্বাভাবিক মাত্রা</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${r.tests.map(t => `
+                                    <tr>
+                                        <td style="padding: 8px 10px; border: 1px solid #e2e8f0; font-weight: 700;">${esc(t.name)}</td>
+                                        <td style="padding: 8px 10px; border: 1px solid #e2e8f0; font-weight: 800; color: #065f46;">${esc(t.val)}</td>
+                                        <td style="padding: 8px 10px; border: 1px solid #e2e8f0; color: #475569;">${esc(t.ref || 'Normal')}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                        <div style="background: #fffbeb; border: 1px solid #fcd34d; border-radius: 10px; padding: 10px 12px; text-align: center; font-size: 11px; color: #064e3b; font-weight: 700;">
+                            সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টারের ওপর আস্থা রাখার জন্য আপনাকে আন্তরিক ধন্যবাদ।
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(wrapper);
+
+            try {
+                if (document.fonts && document.fonts.ready) await document.fonts.ready;
+                await new Promise(res => setTimeout(res, 150));
+                await html2pdf().set({
+                    margin: [10, 10, 10, 10],
+                    filename: `Surokkha-Lab-Report-${r.code}.pdf`,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, windowWidth: 560 },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                }).from(wrapper.firstElementChild).save();
+                showToast(`রিপোর্ট ${r.code} সরাসরি PDF আকারে ডাউনলোড হয়েছে।`);
+            } finally {
+                if (wrapper.parentNode) document.body.removeChild(wrapper);
+            }
+        }
+
+        window.adminAddReport = async function(e) {
+            e.preventDefault();
+            const code = normalizeReportCode(document.getElementById('adm-rep-code').value);
+            const phone = document.getElementById('adm-rep-phone').value.trim().replace(/\s+/g, '');
+            const patient = document.getElementById('adm-rep-patient').value.trim();
+            const doctor = document.getElementById('adm-rep-doctor').value.trim();
+            const lines = document.getElementById('adm-rep-tests').value.trim().split('\n').filter(Boolean);
+            const tests = lines.map(line => {
+                const [name, val, ref] = line.split('|').map(x => (x || '').trim());
+                return { name: name || 'Lab Investigation', val: val || 'Normal', ref: ref || 'Normal' };
+            });
+
+            const record = { code, phone, patient, date: todayDhaka(), doctor, tests };
+            indexedReports[code] = record;
+            const localSaved = JSON.parse(localStorage.getItem('surokkha_reports') || '{}');
+            localSaved[code] = record;
+            localStorage.setItem('surokkha_reports', JSON.stringify(localSaved));
+
+            if (SHARED_MODE && fb && isAdmin) {
+                try {
+                    await withTimeout(fb.db.ref('reports/' + code).set(record));
+                } catch (err) {
+                    console.warn('Firebase report sync warning:', err);
+                }
+            }
+            e.target.reset();
+            showToast(`রিপোর্ট কোড ${code} (মোবাইল: ${phone}) ইনডেক্সে সংরক্ষিত হয়েছে।`);
+        };
 
         window.openPackageBookingModal = function(pkgName) {
             document.getElementById('package-modal-title').textContent = "হেলথ প্যাকেজ বুকিং";
