@@ -105,33 +105,36 @@
 </head>
 <body class="antialiased selection:bg-emerald-600 selection:text-white">
 
-    <!-- 0. BIG TOP CENTER BANNER -->
-    <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-950 text-white py-4 sm:py-5 px-4 border-b-2 border-amber-400 text-center shadow-md">
-        <div class="max-w-7xl mx-auto">
-            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight font-bengali text-white drop-shadow-sm">
-                সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার
-            </h1>
-            <p class="text-xs sm:text-sm text-emerald-200 font-bengali mt-1 font-semibold">
-                কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী • হটলাইন: ০১৭১৬-৬১৮২৬১
-            </p>
+    <!-- 0. BIG TOP CENTER BANNER (2nd & 3rd Image Brand Colors + Official Logo) -->
+    <div class="bg-white py-4 sm:py-5 px-4 border-b-4 border-[#0B6B3A] shadow-sm">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 text-center sm:text-left">
+            <div data-brand-logo="78" class="shrink-0"></div>
+            <div>
+                <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight font-bengali leading-tight">
+                    <span class="text-[#0B6B3A]">সুরক্ষা ডায়াগনস্টিক</span> <span class="text-[#C4161C]">এন্ড ডায়াবেটিস সেন্টার</span>
+                </h1>
+                <p class="text-xs sm:text-sm text-slate-700 font-bengali mt-1 font-bold">
+                    কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী • হটলাইন: <span class="text-[#C4161C]">০১৭১৬-৬১৮২৬১</span>
+                </p>
+            </div>
         </div>
     </div>
 
     <!-- 1. TOP EMERGENCY & LOCATION BAR -->
-    <div class="bg-emerald-950 text-emerald-50 text-xs sm:text-sm py-2 px-4 border-b border-emerald-900">
+    <div class="bg-[#084C29] text-emerald-50 text-xs sm:text-sm py-2 px-4 border-b border-emerald-900">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-4">
                 <a href="tel:+8801716618261" class="flex items-center gap-1.5 font-semibold text-amber-300 hover:text-amber-200 transition-colors">
                     <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
                     <span>সিরিয়াল ও জরুরি হটলাইন: ০১৭১৬-৬১৮২৬১</span>
                 </a>
-                <span class="hidden md:flex items-center gap-1.5 text-emerald-200/90 font-bengali">
+                <span class="hidden md:flex items-center gap-1.5 text-emerald-100 font-bengali">
                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-400"></i>
                     কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী
                 </span>
             </div>
             <div class="flex items-center gap-3 font-bengali">
-                <span class="hidden sm:inline text-emerald-200/90">প্রতিদিন সকাল ৮:০০টা – রাত ১১:০০টা</span>
+                <span class="hidden sm:inline text-emerald-100">প্রতিদিন সকাল ৮:০০টা – রাত ১১:০০টা</span>
                 <button type="button" onclick="openAdminModal()" class="px-2.5 py-1 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/50 text-amber-300 text-xs font-bold cursor-pointer">
                     অ্যাডমিন সিরিয়াল প্যানেল
                 </button>
@@ -144,12 +147,10 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-center justify-between gap-3 py-3">
                 <a href="#home" onclick="closeDoctorProfileView()" class="flex items-center gap-3 group">
-                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-emerald-700 to-teal-700 flex items-center justify-center text-white shadow-md shadow-emerald-700/20 group-hover:scale-105 transition-transform">
-                        <i data-lucide="shield-check" class="w-6 h-6"></i>
-                    </div>
+                    <div data-brand-logo="46" class="shrink-0 group-hover:scale-105 transition-transform"></div>
                     <div>
-                        <span class="block text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-tight font-bengali">সুরক্ষা ডায়াগনস্টিক</span>
-                        <span class="block text-[11px] sm:text-xs font-semibold text-emerald-700 tracking-wide font-bengali">এন্ড ডায়াবেটিস সেন্টার • সেনবাগ</span>
+                        <span class="block text-base sm:text-lg font-extrabold text-[#0B6B3A] tracking-tight leading-tight font-bengali">সুরক্ষা ডায়াগনস্টিক</span>
+                        <span class="block text-[11px] sm:text-xs font-extrabold text-[#C4161C] tracking-wide font-bengali">এন্ড ডায়াবেটিস সেন্টার • সেনবাগ</span>
                     </div>
                 </a>
 
@@ -660,18 +661,81 @@
             </div>
         </section>
 
+        <!-- 8.5 OUR ADDRESS & LOCATION CARD (1st Image Style) -->
+        <section class="py-14 bg-[#F3FAF6] border-t border-emerald-100">
+            <div class="max-w-xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-7">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100/90 text-[#0B6B3A] text-xs font-extrabold tracking-wider uppercase">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#0B6B3A]"></i>
+                        <span>BRANCH &amp; LOCATION</span>
+                    </span>
+                    <h2 class="mt-2.5 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight uppercase">
+                        OUR ADDRESS &amp; LOCATION
+                    </h2>
+                </div>
+
+                <div class="rounded-2xl bg-white shadow-soft border border-emerald-100 overflow-hidden">
+                    <!-- Top Green Bar -->
+                    <div class="bg-[#0B6B3A] text-white px-5 py-3.5 flex items-center gap-2.5 font-bold text-sm sm:text-base">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-white shrink-0"></i>
+                        <span>Senbag Main Branch • সেনবাগ শাখা</span>
+                    </div>
+
+                    <!-- Card Body with Icons -->
+                    <div class="p-6 space-y-4 text-sm sm:text-base font-bengali">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-7 h-7 rounded-lg bg-emerald-50 text-[#0B6B3A] flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="building-2" class="w-4 h-4"></i>
+                            </div>
+                            <div class="font-extrabold text-base sm:text-lg leading-snug">
+                                <span class="text-[#0B6B3A]">সুরক্ষা ডায়াগনস্টিক</span> <span class="text-[#C4161C]">এন্ড ডায়াবেটিস সেন্টার</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-7 h-7 rounded-lg bg-emerald-50 text-[#0B6B3A] flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            </div>
+                            <p class="text-slate-700 font-medium leading-relaxed">
+                                কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী-৩৮৬০।
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-7 h-7 rounded-lg bg-emerald-50 text-[#0B6B3A] flex items-center justify-center shrink-0">
+                                <i data-lucide="phone" class="w-4 h-4"></i>
+                            </div>
+                            <a href="tel:+8801716618261" class="text-slate-800 font-bold hover:text-[#0B6B3A]">+880-1716-618261 (হটলাইন ও সিরিয়াল)</a>
+                        </div>
+
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-7 h-7 rounded-lg bg-emerald-50 text-[#0B6B3A] flex items-center justify-center shrink-0">
+                                <i data-lucide="smartphone" class="w-4 h-4"></i>
+                            </div>
+                            <a href="tel:+8801716618261" class="text-slate-800 font-bold hover:text-[#0B6B3A]">০১৭১৬-৬১৮২৬১ (জরুরি সেবা ও রিপোর্ট)</a>
+                        </div>
+
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-7 h-7 rounded-lg bg-emerald-50 text-[#0B6B3A] flex items-center justify-center shrink-0">
+                                <i data-lucide="mail" class="w-4 h-4"></i>
+                            </div>
+                            <a href="mailto:surokkha.dc.info@gmail.com" class="text-slate-700 font-semibold hover:text-[#0B6B3A]">surokkha.dc.info@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- 9. LOCATION, HOURS & FOOTER -->
         <footer id="contact" class="bg-slate-950 text-slate-300 pt-16 pb-10 border-t border-slate-800 font-bengali">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
                     <div class="lg:col-span-5 space-y-4">
-                        <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-xl bg-emerald-600 flex items-center justify-center text-white">
-                                <i data-lucide="shield-check" class="w-6 h-6"></i>
-                            </div>
+                        <div class="flex items-center gap-3 bg-white/95 p-3 rounded-2xl w-fit">
+                            <div data-brand-logo="52" class="shrink-0"></div>
                             <div>
-                                <span class="block text-lg font-extrabold text-white">সুরক্ষা ডায়াগনস্টিক</span>
-                                <span class="block text-xs font-semibold text-emerald-400">এন্ড ডায়াবেটিস সেন্টার</span>
+                                <span class="block text-base font-extrabold text-[#0B6B3A]">সুরক্ষা ডায়াগনস্টিক</span>
+                                <span class="block text-xs font-extrabold text-[#C4161C]">এন্ড ডায়াবেটিস সেন্টার</span>
                             </div>
                         </div>
                         <p class="text-sm text-slate-400 leading-relaxed">
@@ -792,15 +856,20 @@
                 <div id="slip-mail-status" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-bold"></div>
 
                 <!-- Styled Receipt Card (Used both for Preview, Print & PDF Generation) -->
-                <div id="printable-area" class="rounded-2xl overflow-hidden border-2 border-emerald-800 bg-white shadow-sm">
-                    <!-- Top Header Banner inside Slip -->
-                    <div class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white px-5 py-4 text-center border-b-2 border-amber-400">
-                        <div class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold tracking-wide mb-1">
-                            অ্যাপয়েন্টমেন্ট সিরিয়াল স্লিপ
+                <div id="printable-area" class="rounded-2xl overflow-hidden border-2 border-[#0B6B3A] bg-white shadow-sm">
+                    <!-- Top Header Banner inside Slip with Official Logo & Brand Colors -->
+                    <div class="bg-white px-4 py-3.5 border-b-2 border-[#0B6B3A] flex items-center justify-center gap-3">
+                        <div data-brand-logo="56" class="shrink-0"></div>
+                        <div class="text-left">
+                            <div class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#0B6B3A] text-[10px] font-extrabold tracking-wide mb-0.5">
+                                অ্যাপয়েন্টমেন্ট সিরিয়াল স্লিপ
+                            </div>
+                            <h4 class="text-base sm:text-lg font-extrabold tracking-tight leading-snug">
+                                <span class="text-[#0B6B3A]">সুরক্ষা ডায়াগনস্টিক</span> <span class="text-[#C4161C]">এন্ড ডায়াবেটিস সেন্টার</span>
+                            </h4>
+                            <p class="text-[11px] text-slate-700 font-semibold">কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী</p>
+                            <p class="text-[11px] font-extrabold text-[#C4161C]">সিরিয়াল ও জরুরি হটলাইন: ০১৭১৬-৬১৮২৬১</p>
                         </div>
-                        <h4 class="text-lg font-extrabold tracking-tight text-white">সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার</h4>
-                        <p class="text-xs text-emerald-100 mt-0.5">কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী</p>
-                        <p class="text-xs font-bold text-amber-300 mt-0.5">সিরিয়াল ও জরুরি হটলাইন: ০১৭১৬-৬১৮২৬১</p>
                     </div>
 
                     <div class="p-5 space-y-4 bg-gradient-to-b from-emerald-50/40 to-white">
@@ -909,18 +978,21 @@
 
                 <!-- Step 2: Summary Preview + Phone Verification -->
                 <div id="report-result-card" class="hidden border border-slate-200 rounded-2xl p-4 bg-slate-50 space-y-4">
-                    <div id="printable-report-area" class="overflow-hidden bg-white rounded-2xl border-2 border-emerald-900">
-                        <!-- Stylish Website-Matching Header for Print & Report View -->
-                        <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-950 text-white px-5 py-4 text-center border-b-2 border-amber-400">
-                            <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold mb-1">
-                                ডিজিটাল ডায়াগনস্টিক ল্যাব রিপোর্ট
-                            </span>
-                            <h3 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">
-                                সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার
-                            </h3>
-                            <p class="text-[11px] sm:text-xs text-emerald-200 mt-0.5 font-semibold">
-                                কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী • হটলাইন: ০১৭১৬-৬১৮২৬১
-                            </p>
+                    <div id="printable-report-area" class="overflow-hidden bg-white rounded-2xl border-2 border-[#0B6B3A]">
+                        <!-- Stylish Website-Matching Header with Official Logo for Print & Report View -->
+                        <div class="bg-white px-4 py-3.5 border-b-2 border-[#0B6B3A] flex items-center justify-center gap-3">
+                            <div data-brand-logo="56" class="shrink-0"></div>
+                            <div class="text-left">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#0B6B3A] text-[10px] font-extrabold mb-0.5">
+                                    ডিজিটাল ডায়াগনস্টিক ল্যাব রিপোর্ট
+                                </span>
+                                <h3 class="text-base sm:text-lg font-extrabold tracking-tight leading-snug">
+                                    <span class="text-[#0B6B3A]">সুরক্ষা ডায়াগনস্টিক</span> <span class="text-[#C4161C]">এন্ড ডায়াবেটিস সেন্টার</span>
+                                </h3>
+                                <p class="text-[11px] text-slate-700 font-semibold">
+                                    কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী • হটলাইন: <span class="text-[#C4161C]">০১৭১৬-৬১৮২৬১</span>
+                                </p>
+                            </div>
                         </div>
 
                         <div class="p-4 space-y-4">
@@ -1188,6 +1260,55 @@
 
     <script>
         const OWNER_EMAIL = "surokkha.dc.info@gmail.com";
+
+        // Official Circular Brand Logo SVG (3rd Image: Green Ring, YOUR HEALTH OUR PRIORITY, Red Blood Drop, Cross, 3 Figures with সুরক্ষা, Caring Red Hand)
+        function getBrandLogoSVG(size = 64) {
+            const uid = 'sl_' + Math.random().toString(36).slice(2, 8);
+            return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="${size}" height="${size}" style="display:block;flex-shrink:0;">
+                <defs>
+                    <path id="${uid}_top" d="M 38,150 A 112,112 0 1,1 262,150" />
+                    <path id="${uid}_bot" d="M 30,155 A 120,120 0 0,0 270,155" />
+                </defs>
+                <circle cx="150" cy="150" r="144" fill="#ffffff" stroke="#08663A" stroke-width="7"/>
+                <path d="M 65,188 A 95,95 0 1,1 235,188 L 214,175 A 70,70 0 1,0 86,175 Z" fill="#52535A"/>
+                <path d="M 150,42 C 150,42 84,114 84,165 C 84,202 113,228 150,228 C 187,228 216,202 216,165 C 216,114 150,42 150,42 Z" fill="#C4161C"/>
+                <rect x="142" y="72" width="16" height="44" fill="#ffffff"/>
+                <rect x="128" y="86" width="44" height="16" fill="#ffffff"/>
+                <circle cx="114" cy="133" r="11" fill="#ffffff"/>
+                <path d="M 97,156 C 97,148 103,145 114,145 C 122,145 127,148 128,153 L 122,198 L 103,198 Z" fill="#ffffff"/>
+                <circle cx="186" cy="133" r="11" fill="#ffffff"/>
+                <path d="M 203,156 C 203,148 197,145 186,145 C 178,145 173,148 172,153 L 178,198 L 197,198 Z" fill="#ffffff"/>
+                <circle cx="150" cy="136" r="14" fill="#ffffff"/>
+                <path d="M 127,163 C 127,153 135,149 150,149 C 165,149 173,153 173,163 L 170,210 L 130,210 Z" fill="#ffffff"/>
+                <text x="150" y="176" text-anchor="middle" fill="#0B6B3A" font-family="'Noto Sans Bengali', sans-serif" font-weight="800" font-size="14">সুরক্ষা</text>
+                <path d="M 54,185 C 82,212 122,216 150,203 C 163,197 167,210 153,217 C 142,223 128,225 128,225 C 128,225 147,232 167,223 L 188,211 C 195,207 202,214 195,220 L 185,227 C 193,223 203,220 208,226 C 213,231 206,238 199,242 C 206,240 214,243 211,250 C 208,256 177,263 145,261 C 102,258 68,232 54,185 Z" fill="#C4161C" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+                <g transform="translate(22,126) scale(0.75)">
+                    <path d="M 14,4 H 26 V 14 H 36 V 26 H 26 V 36 H 14 V 26 H 4 V 14 H 14 Z" fill="none" stroke="#C4161C" stroke-width="2.5"/>
+                    <path d="M 14,8 V 18 A 6,6 0 0,0 26,18 V 8" fill="none" stroke="#0B6B3A" stroke-width="2.2"/>
+                    <path d="M 20,24 C 20,33 34,35 34,29 C 34,25 26,25 12,33" fill="none" stroke="#0B6B3A" stroke-width="2"/>
+                    <circle cx="10" cy="34" r="3" fill="none" stroke="#0B6B3A" stroke-width="2"/>
+                </g>
+                <g transform="translate(248,126) scale(0.75)">
+                    <path d="M 14,4 H 26 V 14 H 36 V 26 H 26 V 36 H 14 V 26 H 4 V 14 H 14 Z" fill="none" stroke="#C4161C" stroke-width="2.5"/>
+                    <path d="M 14,8 V 18 A 6,6 0 0,0 26,18 V 8" fill="none" stroke="#0B6B3A" stroke-width="2.2"/>
+                    <path d="M 20,24 C 20,33 34,35 34,29 C 34,25 26,25 12,33" fill="none" stroke="#0B6B3A" stroke-width="2"/>
+                    <circle cx="10" cy="34" r="3" fill="none" stroke="#0B6B3A" stroke-width="2"/>
+                </g>
+                <text fill="#0B6B3A" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="19.5" letter-spacing="1.2">
+                    <textPath href="#${uid}_top" startOffset="50%" text-anchor="middle">YOUR HEALTH, OUR PRIORITY</textPath>
+                </text>
+                <text fill="#0B6B3A" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13.2" letter-spacing="0.8">
+                    <textPath href="#${uid}_bot" startOffset="50%" text-anchor="middle">SUROKKHA DIAGNOSTIC &amp; DIABETES CENTRE</textPath>
+                </text>
+            </svg>`;
+        }
+
+        function injectBrandLogos() {
+            document.querySelectorAll('[data-brand-logo]').forEach(el => {
+                const size = parseInt(el.getAttribute('data-brand-logo') || '56', 10);
+                el.innerHTML = getBrandLogoSVG(size);
+            });
+        }
 
         const FIREBASE_CONFIG = {
             apiKey: "AIzaSyAemn2pEHlgLXg0AtJgfKntiNSbfDNosek",
@@ -2061,12 +2182,18 @@
         async function downloadVerifiedReportPDF() {
             if (!activeReportRecord || !isReportVerified) return;
             const r = activeReportRecord;
+            const logoSvg = getBrandLogoSVG(66);
             const reportHtml = `
-                <div style="border: 2px solid #064e3b; border-radius: 14px; overflow: hidden; background: #fff; font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif; letter-spacing: normal; width: 100%; box-sizing: border-box;">
-                    <div style="background: #064e3b; color: #fff; padding: 18px 22px; text-align: center; border-bottom: 3px solid #fbbf24;">
-                        <div style="display:inline-block; background:#fbbf24; color:#0f172a; padding:2px 10px; border-radius:999px; font-size: 11px; font-weight: 800; letter-spacing: normal;">ডিজিটাল ডায়াগনস্টিক ল্যাব রিপোর্ট</div>
-                        <div style="font-size: 22px; font-weight: 800; margin-top: 6px; letter-spacing: normal; color:#ffffff;">সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টার</div>
-                        <div style="font-size: 12px; color: #d1fae5; margin-top: 4px; letter-spacing: normal;">কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী • হটলাইন: ০১৭১৬-৬১৮২৬১</div>
+                <div style="border: 2px solid #0B6B3A; border-radius: 14px; overflow: hidden; background: #fff; font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif; letter-spacing: normal; width: 100%; box-sizing: border-box;">
+                    <div style="background: #ffffff; padding: 16px 22px; border-bottom: 3px solid #0B6B3A; display: flex; align-items: center; justify-content: center; gap: 14px;">
+                        ${logoSvg}
+                        <div style="text-align: left;">
+                            <div style="display:inline-block; background:#ecfdf5; color:#0B6B3A; border: 1px solid #a7f3d0; padding:2px 10px; border-radius:999px; font-size: 11px; font-weight: 800; letter-spacing: normal;">ডিজিটাল ডায়াগনস্টিক ল্যাব রিপোর্ট</div>
+                            <div style="font-size: 21px; font-weight: 800; margin-top: 4px; letter-spacing: normal; line-height: 1.2;">
+                                <span style="color:#0B6B3A;">সুরক্ষা ডায়াগনস্টিক</span> <span style="color:#C4161C;">এন্ড ডায়াবেটিস সেন্টার</span>
+                            </div>
+                            <div style="font-size: 12px; color: #334155; margin-top: 3px; letter-spacing: normal; font-weight: 600;">কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী • হটলাইন: <span style="color:#C4161C;">০১৭১৬-৬১৮২৬১</span></div>
+                        </div>
                     </div>
                     <div style="padding: 18px 22px;">
                         <div style="display: flex; justify-content: space-between; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px 16px; font-size: 13px; margin-bottom: 14px; line-height: 1.6;">
@@ -2141,17 +2268,18 @@
             localSaved[code] = record;
             localStorage.setItem('surokkha_reports', JSON.stringify(localSaved));
 
-            if (SHARED_MODE && fb && isAdmin) {
+            if (SHARED_MODE && fb) {
                 try {
                     await withTimeout(fb.db.ref('reports/' + code).set(record));
                 } catch (err) {
-                    console.warn('Firebase report sync warning:', err);
+                    console.warn('Cloud report save warning:', err);
                 }
             }
             e.target.reset();
-            showToast(`রিপোর্ট কোড ${code} (মোবাইল: ${phone}) ইনডেক্সে সংরক্ষিত হয়েছে।`);
+            showToast(`রিপোর্ট ${code} (মোবাইল: ${phone}) সফলভাবে ইনডেক্সে সংরক্ষিত হয়েছে।`);
         };
 
+        // HEALTH PACKAGE & HOME COLLECTION MODAL
         window.openPackageBookingModal = function(pkgName) {
             document.getElementById('package-modal-title').textContent = "হেলথ প্যাকেজ বুকিং";
             document.getElementById('pkg-selected-name').value = pkgName;
@@ -2180,7 +2308,7 @@
             modal.classList.add('hidden'); modal.classList.remove('flex');
         };
 
-        function submitPackageOrCollection(e) {
+        async function submitPackageOrCollection(e) {
             e.preventDefault();
             const pkg = document.getElementById('pkg-selected-name').value.trim();
             const name = document.getElementById('pkg-patient-name').value.trim();
@@ -2188,7 +2316,7 @@
             const address = document.getElementById('pkg-patient-address').value.trim();
             const extra = document.getElementById('home-collection-tests').value.trim();
 
-            sendSilentMail(`নতুন হেলথ প্যাকেজ বুকিং: ${pkg} (${name})`, {
+            sendSilentMail(`নতুন হেলথ প্যাকেজ / টেস্ট বুকিং: ${pkg} (${name})`, {
                 "প্যাকেজ / সেবা": pkg,
                 "রোগীর নাম": name,
                 "মোবাইল নম্বর": phone,
@@ -2196,9 +2324,48 @@
                 "অতিরিক্ত তথ্য": extra || "নেই"
             });
 
+            const slipNo = 'ST-' + Math.floor(100 + Math.random() * 900);
+            const logoSvg = getBrandLogoSVG(60);
+            const testSlipHtml = `
+                <div style="border: 2px solid #0B6B3A; border-radius: 14px; overflow: hidden; background: #fff; font-family: 'Noto Sans Bengali', 'Plus Jakarta Sans', sans-serif; letter-spacing: normal; width: 100%; box-sizing: border-box;">
+                    <div style="background: #ffffff; padding: 14px 18px; border-bottom: 3px solid #0B6B3A; display: flex; align-items: center; justify-content: center; gap: 12px;">
+                        ${logoSvg}
+                        <div style="text-align: left;">
+                            <div style="display:inline-block; background:#ecfdf5; color:#0B6B3A; border: 1px solid #a7f3d0; padding:2px 9px; border-radius:999px; font-size: 10px; font-weight: 800;">ল্যাব টেস্ট ও হেলথ প্যাকেজ স্লিপ</div>
+                            <div style="font-size: 18px; font-weight: 800; margin-top: 3px; line-height: 1.2;">
+                                <span style="color:#0B6B3A;">সুরক্ষা ডায়াগনস্টিক</span> <span style="color:#C4161C;">এন্ড ডায়াবেটিস সেন্টার</span>
+                            </div>
+                            <div style="font-size: 11px; color: #334155; margin-top: 2px; font-weight: 600;">কাতার সেন্টার (২য় তলা), সেনবাগ রাস্তার মাথা, সেনবাগ, নোয়াখালী • হটলাইন: <span style="color:#C4161C;">০১৭১৬-৬১৮২৬১</span></div>
+                        </div>
+                    </div>
+                    <div style="padding: 16px 18px; font-size: 13px; line-height: 1.7;">
+                        <div style="display:flex; justify-content:space-between; background:#f8fafc; border:1px dashed #0B6B3A; border-radius:10px; padding:10px 14px; margin-bottom:12px;">
+                            <div><span style="color:#64748b; font-size:11px; display:block;">টেস্ট স্লিপ নং</span><strong style="color:#0B6B3A; font-size:17px;">#${slipNo}</strong></div>
+                            <div style="text-align:right;"><span style="color:#64748b; font-size:11px; display:block;">তারিখ</span><strong>${todayDhaka()}</strong></div>
+                        </div>
+                        <div><strong>নির্বাচিত প্যাকেজ / টেস্ট:</strong> ${esc(pkg)}</div>
+                        ${extra ? `<div><strong>পরীক্ষাসমূহ:</strong> ${esc(extra)}</div>` : ''}
+                        <div><strong>রোগীর নাম:</strong> ${esc(name)}</div>
+                        <div><strong>মোবাইল নম্বর:</strong> ${esc(phone)}</div>
+                        <div><strong>ঠিকানা:</strong> ${esc(address)}</div>
+                        <div style="margin-top:14px; background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:10px; text-align:center; font-size:12px; color:#0B6B3A; font-weight:700;">
+                            সুরক্ষা ডায়াগনস্টিক এন্ড ডায়াবেটিস সেন্টারের ওপর আস্থা রাখার জন্য আপনাকে আন্তরিক ধন্যবাদ।
+                        </div>
+                    </div>
+                </div>
+            `;
+
             closeHomeCollectionModal();
             e.target.reset();
-            showToast(`ধন্যবাদ ${name}! আপনার নাম, মোবাইল নম্বর ও ঠিকানা (${address}) ${OWNER_EMAIL} মেইলে পাঠানো হয়েছে।`);
+            showToast(`ধন্যবাদ ${name}! টেস্ট স্লিপ PDF ডাউনলোড হচ্ছে এবং তথ্য ${OWNER_EMAIL} মেইলে পাঠানো হয়েছে।`);
+
+            if (typeof html2pdf !== 'undefined') {
+                try {
+                    await renderHtmlToPdfMobileSafe(testSlipHtml, 480, `Surokkha-Test-Slip-${slipNo}.pdf`, 'a5');
+                } catch (err) {
+                    console.warn('Test slip PDF warning:', err);
+                }
+            }
         }
 
         window.openDiabetologistModal = function() {
@@ -2257,6 +2424,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+            injectBrandLogos();
             initStore();
             renderDoctors();
             renderRecentComments();
